@@ -1,0 +1,3538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ShortsForge Pro — AI Video Studio (Up to 5 Min)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@600;700;800&family=Poppins:wght@600;700;800;900&display=swap');
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background: #090b10; color: #f8fafc; margin: 0; overflow-x: hidden; }
+    .glass { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
+    .btn-grad { background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899); }
+    .btn-grad:hover { filter: brightness(1.08); }
+    .tab-active { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.5); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Multi-Page Website Navigation -->
+  <header class="glass sticky top-0 z-40 px-4 pt-3 pb-2 flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl btn-grad flex items-center justify-center text-lg font-black shadow-lg">🎬</div>
+        <div>
+          <div class="font-black text-sm sm:text-base tracking-tight leading-none">ShortsForge <span class="text-amber-400">Studio</span></div>
+          <div class="text-[11px] text-slate-400 mt-0.5">AI Video • Chat Story • Podcast Reels</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btnAuthModal" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs font-extrabold text-sky-300 transition">🔐 Login / Sign Up</button>
+        <button id="btnProModal" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-extrabold text-amber-300 transition">👑 Go Pro</button>
+        <button id="btnApiModal" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">⚙️ AI &amp; Keys</button>
+        <button id="btnExportVideo" type="button" class="px-3.5 py-1.5 rounded-xl btn-grad text-xs font-extrabold text-white shadow-md transition">⬇️ Export Video</button>
+      </div>
+    </div>
+    <nav class="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <button type="button" id="btnNavBack" class="hidden px-2.5 py-1.5 rounded-xl border border-slate-700 bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-extrabold whitespace-nowrap transition" title="Go back to previous page">← Back</button>
+      <button type="button" class="nav-page-btn tab-active px-3 py-1.5 rounded-xl border border-slate-700/70 text-xs font-bold whitespace-nowrap transition" data-page="studio">🎬 Video Studio</button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 text-xs font-bold whitespace-nowrap transition" data-page="chat">💬 Chat Story</button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 text-xs font-bold whitespace-nowrap transition" data-page="podcast">🎙️ Podcast &amp; Wave</button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 text-xs font-bold whitespace-nowrap transition" data-page="pro">🎨 Templates &amp; Pro</button>
+      <button type="button" class="nav-page-btn px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 text-xs font-bold whitespace-nowrap transition" data-page="projects">📂 My Projects</button>
+    </nav>
+  </header>
+  <div id="adminNoticeBanner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-center text-xs font-bold text-amber-200"></div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 pb-24">
+
+    <!-- PAGE 1: VIDEO STUDIO -->
+    <section id="page-studio" class="app-page lg:col-span-7 flex flex-col gap-4">
+
+      <!-- Description Input Card -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <label for="promptInput" class="text-xs font-extrabold uppercase tracking-wider text-amber-400">1. Video Description (Up to 5 Min)</label>
+          <button id="btnSurpriseMe" type="button" class="px-2.5 py-1 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-[11px] font-extrabold text-amber-300 transition">🎲 Surprise Me</button>
+        </div>
+        <textarea id="promptInput" rows="3" placeholder="Example: 3 amazing morning habits that boost energy and focus all day, motivational style with fast cuts..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-amber-400 focus:outline-none p-3 text-sm text-slate-100 placeholder-slate-500 resize-none"></textarea>
+
+        <!-- 1-Click Viral Templates Strip (12 Templates) -->
+        <div class="mt-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">12 Viral Templates (1-Click):</div>
+          <div id="studioTemplatesBar" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700" data-prompt="3 hidden smartphone tricks that save battery and double your speed">📱 Tech Tricks</button>
+          <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700" data-prompt="Daily discipline mindset: why waking up 1 hour early changes everything">🔥 Motivation</button>
+          <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700" data-prompt="Mind-blowing space fact: what happens near a black hole in 30 seconds">🌌 Amazing Facts</button>
+          <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700" data-prompt="5-second skincare and fitness glow-up routine for busy mornings">✨ Lifestyle</button>
+          <button type="button" class="preset-chip px-2.5 py-1 rounded-full bg-rose-950/70 hover:bg-rose-900/80 text-[11px] text-rose-200 border border-rose-700/60" data-prompt="Motivational & emotional Hindi shayari:&#10;मंज़िलें उन्हीं को मिलती हैं, जिनके सपनों में जान होती है&#10;पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है&#10;वक़्त के साथ बदलना सीखो, या वक़्त बदलना सीखो&#10;मजबूरियों को मत कोसो, हर हाल में चलना सीखो">🌹 Shayari Andaaz</button>
+        </div>
+
+        <!-- Duration, Platform Ratio, Visual Style -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+          <div>
+            <label for="durationSelect" class="block text-[11px] text-slate-400 font-semibold mb-1">Duration (≤5 Min)</label>
+            <select id="durationSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-slate-100">
+              <option value="15">15 Seconds</option>
+              <option value="30" selected>30 Seconds</option>
+              <option value="60">1 Minute (60s)</option>
+              <option value="120">2 Minutes (👑 Pro)</option>
+              <option value="180">3 Minutes (👑 Pro)</option>
+              <option value="300">5 Minutes (👑 Pro)</option>
+            </select>
+          </div>
+          <div>
+            <label for="ratioSelect" class="block text-[11px] text-slate-400 font-semibold mb-1">Platform Format</label>
+            <select id="ratioSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-slate-100">
+              <option value="9:16" selected>9:16 Reels / Shorts</option>
+              <option value="1:1">1:1 IG / FB Square</option>
+              <option value="16:9">16:9 YouTube</option>
+            </select>
+          </div>
+          <div>
+            <label for="captionStyleSelect" class="block text-[11px] text-slate-400 font-semibold mb-1">Caption Styles (24+)</label>
+            <select id="captionStyleSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-slate-100">
+              <option value="karaoke" selected>🔥 Hormozi Gold Karaoke</option>
+            </select>
+          </div>
+          <div>
+            <label for="musicSelect" class="block text-[11px] text-slate-400 font-semibold mb-1">Copyright-Free Beats (54+)</label>
+            <select id="musicSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-slate-100">
+              <option value="upbeat" selected>Upbeat Reels</option>
+            </select>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <span class="text-[10px] text-slate-400 font-semibold">Vol</span>
+              <input id="musicVolSlider" type="range" min="0" max="100" value="18" class="w-full accent-amber-400 h-1.5 cursor-pointer" />
+              <span id="musicVolLbl" class="text-[10px] text-amber-300 font-bold w-7 text-right">18%</span>
+            </div>
+          </div>
+          <div class="col-span-2">
+            <label for="voiceSelect" class="block text-[11px] text-slate-400 font-semibold mb-1">Natural AI Voices (18+ Male &amp; Female)</label>
+            <select id="voiceSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-slate-100">
+              <option value="Aditi" selected>👩 Aditi — Natural Indian Female</option>
+            </select>
+          </div>
+          <div>
+            <label for="langSelect" class="block text-[11px] text-slate-400 font-semibold mb-1">Language</label>
+            <select id="langSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-slate-100">
+              <option value="hi" selected>🇮🇳 Hindi</option>
+              <option value="en">🇬🇧 English</option>
+            </select>
+          </div>
+          <div>
+            <label for="voiceSpeedSelect" class="block text-[11px] text-slate-400 font-semibold mb-1">Voice Speed / Andaaz</label>
+            <select id="voiceSpeedSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs font-bold text-slate-100">
+              <option value="shayari">🌹 Shayari Andaaz (Poetic)</option>
+              <option value="0.95">0.95x Relaxed</option>
+              <option value="1.0" selected>1.0x Natural</option>
+              <option value="1.12">1.12x Reels Fast</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mt-4">
+          <button id="btnGenerate" type="button" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl btn-grad font-extrabold text-sm text-white shadow-lg transition">✨ Generate Video &amp; Scenes</button>
+          <button id="btnTestVoice" type="button" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">🔊 Voice Preview</button>
+          <button id="btnMicVoice" type="button" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">🎙️ Record Mic</button>
+          <label class="flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 px-3 py-2.5 rounded-xl border border-slate-700 cursor-pointer">
+            <input id="chkSafeZone" type="checkbox" class="accent-amber-400" checked />
+            <span>Safe Zone</span>
+          </label>
+        </div>
+        <!-- Transitions, Auto-Duck, MP3, Quality & Channel Branding -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-slate-800/80">
+          <div>
+            <label for="transitionSelect" class="block text-[10px] text-slate-400 font-semibold mb-1">Scene Transition</label>
+            <select id="transitionSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] font-bold text-slate-100">
+              <option value="zoom" selected>Zoom Smooth</option>
+              <option value="slide">Slide Left</option>
+              <option value="fade">Cinema Fade</option>
+              <option value="flash">Flash Cut</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+          <div>
+            <label for="qualitySelect" class="block text-[10px] text-slate-400 font-semibold mb-1">Export Quality</label>
+            <select id="qualitySelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] font-bold text-slate-100">
+              <option value="720" selected>720p HD (Free)</option>
+              <option value="1080">1080p Full HD (👑 Pro)</option>
+            </select>
+          </div>
+          <div>
+            <label for="channelNameInput" class="block text-[10px] text-slate-400 font-semibold mb-1">Channel / Outro (👑 Pro)</label>
+            <input id="channelNameInput" type="text" placeholder="@YourChannel" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-[11px] text-slate-100" />
+          </div>
+          <div class="flex flex-col justify-end gap-1">
+            <label class="w-full text-center py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">
+              🎵 Upload MP3
+              <input id="inpCustomMp3" type="file" accept="audio/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+          <div id="voiceStatusLine" class="text-[11px] font-semibold text-slate-400">🎙️ Voice: Ready (Hindi / English AI)</div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+              <input id="chkSplitScreen" type="checkbox" class="accent-amber-400" />
+              <span>Split-Screen</span>
+            </label>
+            <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+              <input id="chkWaveform" type="checkbox" class="accent-amber-400" />
+              <span>Audio Wave</span>
+            </label>
+            <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+              <input id="chkDualSub" type="checkbox" class="accent-amber-400" />
+              <span>Dual Sub</span>
+            </label>
+            <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+              <input id="chkAutoDuck" type="checkbox" class="accent-amber-400" checked />
+              <span>Auto-Duck</span>
+            </label>
+            <select id="fontSelect" aria-label="Caption Font" class="rounded-lg bg-slate-900 border border-slate-700 px-2 py-0.5 text-[10px] font-bold text-slate-200">
+              <option value="Inter" selected>Inter Modern</option>
+              <option value="Poppins">Poppins Viral</option>
+              <option value="Bebas Neue">Bebas Impact</option>
+              <option value="Noto Sans Devanagari">Devanagari Bold</option>
+            </select>
+            <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+              <span>Logo</span>
+              <input id="inpChannelLogo" type="file" accept="image/*" class="hidden" />
+              <span id="btnPickLogo" class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] font-bold text-amber-300">👑 Upload</span>
+            </label>
+          </div>
+        </div>
+        <div class="mt-2 flex items-center justify-between rounded-xl bg-slate-900/70 border border-slate-800 px-3 py-1.5 text-[11px]">
+          <span class="font-bold text-slate-300">⚡ 3-Second Viral Hook Meter:</span>
+          <span id="hookScoreBadge" class="font-extrabold text-emerald-400">🔥 88/100 • Strong Retention</span>
+        </div>
+      </div>
+
+      <!-- Scene Timeline Editor (40s Cap Enforced) -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-200">2. Scene Editor &amp; Custom Media</h2>
+            <p class="text-[11px] text-slate-400">Edit captions, upload your own photo/clip, or change scene colors</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnSaveProject" type="button" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-emerald-300">💾 Save</button>
+            <span id="totalDurBadge" class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-extrabold">30s / 300s Max</span>
+          </div>
+        </div>
+        <div id="scenesList" class="flex flex-col gap-2.5"></div>
+      </div>
+
+      <!-- Social Upload Metadata Card (IG / FB / YT) -->
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">3. Ready-to-Upload Title, Caption &amp; Hashtags</h2>
+          <span class="text-[11px] text-slate-400">No Watermark • Safe Audio</span>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold text-slate-400">YouTube Shorts / Facebook Title</span>
+              <button type="button" class="copy-btn text-[11px] font-bold text-amber-400 hover:underline" data-target="socialTitle">Copy</button>
+            </div>
+            <div id="socialTitle" class="text-xs text-slate-100 font-semibold"></div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold text-slate-400">Instagram / Facebook / YT Description &amp; Tags</span>
+              <button type="button" class="copy-btn text-[11px] font-bold text-amber-400 hover:underline" data-target="socialTags">Copy</button>
+            </div>
+            <div id="socialTags" class="text-xs text-slate-300 leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: WHATSAPP / IG / IMESSAGE CHAT STORY REEL MAKER -->
+    <section id="page-chat" class="app-page hidden lg:col-span-7 flex flex-col gap-4">
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-black text-emerald-400">💬 Chat Story Reel Maker (Dual Voice)</h2>
+          <span class="text-[11px] text-slate-400">WhatsApp • IG DM • iMessage</span>
+        </div>
+        <p class="text-xs text-slate-300 mb-3">Person 1 &amp; Person 2 speak in separate Male/Female voices with typing animation &amp; pop sound!</p>
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" class="chat-preset px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-700/60 text-[11px] font-bold text-rose-200" data-chat="heartbreak">💔 Heartbreak Twist</button>
+          <button type="button" class="chat-preset px-2.5 py-1 rounded-lg bg-indigo-950/70 border border-indigo-700/60 text-[11px] font-bold text-indigo-200" data-chat="horror">👻 3 AM Horror</button>
+          <button type="button" class="chat-preset px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-700/60 text-[11px] font-bold text-amber-200" data-chat="funny">😂 Exam Comedy</button>
+          <button type="button" class="chat-preset px-2.5 py-1 rounded-lg bg-pink-950/70 border border-pink-700/60 text-[11px] font-bold text-pink-200" data-chat="crush">❤️ Crush Confession</button>
+          <button type="button" class="chat-preset px-2.5 py-1 rounded-lg bg-sky-950/70 border border-sky-700/60 text-[11px] font-bold text-sky-200" data-chat="boss">💼 Boss vs Staff</button>
+          <button type="button" class="chat-preset px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-700/60 text-[11px] font-bold text-emerald-200" data-chat="mom">👩 Mom vs Son</button>
+          <button type="button" class="chat-preset px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-700/60 text-[11px] font-bold text-purple-200" data-chat="suspense">🕵️ Secret Caught</button>
+          <button type="button" class="chat-preset px-2.5 py-1 rounded-lg bg-orange-950/70 border border-orange-700/60 text-[11px] font-bold text-orange-200" data-chat="loan">💸 Dost &amp; Udhaar</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+          <div>
+            <label for="chatLeftName" class="block text-[10px] text-slate-400 font-bold mb-1">Person 1 (Left)</label>
+            <input id="chatLeftName" type="text" value="Priya" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div>
+            <label for="chatLeftVoice" class="block text-[10px] text-slate-400 font-bold mb-1">Left Voice</label>
+            <select id="chatLeftVoice" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs font-bold text-white"></select>
+          </div>
+          <div>
+            <label for="chatRightName" class="block text-[10px] text-slate-400 font-bold mb-1">Person 2 (Right)</label>
+            <input id="chatRightName" type="text" value="Aarav" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div>
+            <label for="chatRightVoice" class="block text-[10px] text-slate-400 font-bold mb-1">Right Voice</label>
+            <select id="chatRightVoice" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs font-bold text-white"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+          <div>
+            <label for="chatThemeSelect" class="block text-[10px] text-slate-400 font-bold mb-1">Chat App Theme</label>
+            <select id="chatThemeSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs font-bold text-white">
+              <option value="whatsapp" selected>WhatsApp Dark</option>
+              <option value="instagram">Instagram DM</option>
+              <option value="imessage">iMessage Blue</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <label class="w-full text-center py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">
+              🎬 Chat BG Clip/Photo
+              <input id="inpChatBg" type="file" accept="video/*,image/*" class="hidden" />
+            </label>
+          </div>
+          <div class="flex items-end">
+            <label class="flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700 w-full cursor-pointer">
+              <input id="chkChatPop" type="checkbox" class="accent-amber-400" checked />
+              <span>Typing &amp; Pop</span>
+            </label>
+          </div>
+        </div>
+        <label for="chatScriptInput" class="block text-[11px] font-bold text-slate-400 mb-1">Chat Lines (Use L: or R: on each line)</label>
+        <textarea id="chatScriptInput" rows="6" class="w-full rounded-xl bg-slate-900 border border-slate-700 p-3 text-xs text-slate-100 leading-relaxed">L: सुनो, एक बात बोलनी थी तुमसे...
+R: हाँ बोलो, सब ठीक तो है ना?
+L: मुझे लगता है अब हमें बात बंद कर देनी चाहिए।
+R: पर क्यों? कल तक तो सब ठीक था!
+L: क्योंकि तुम मेरे बेस्ट फ्रेंड से भी ज़्यादा खास बन गए हो, और मुझे डर लगता है।</textarea>
+        <div class="flex gap-2 mt-3">
+          <button id="btnBuildChat" type="button" class="flex-1 py-2.5 rounded-xl btn-grad text-xs font-extrabold text-white">💬 Preview Chat Story Reel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: PODCAST & AUDIO WAVEFORM REEL -->
+    <section id="page-podcast" class="app-page hidden lg:col-span-7 flex flex-col gap-4">
+      <div class="glass rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-black text-sky-400">🎙️ Podcast &amp; Live Waveform Studio (2-Speaker)</h2>
+          <span class="text-[11px] text-slate-400">4 Wave Styles • Verified Badge</span>
+        </div>
+        <p class="text-xs text-slate-300 mb-3">Create solo or Host+Guest interview reels with speaker avatar, verified badge &amp; animated sound waves.</p>
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" class="pod-preset px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-700/60 text-[11px] font-bold text-amber-200" data-pod="money">💰 Money Mindset</button>
+          <button type="button" class="pod-preset px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-700/60 text-[11px] font-bold text-purple-200" data-pod="psych">🧠 Dark Psychology</button>
+          <button type="button" class="pod-preset px-2.5 py-1 rounded-lg bg-sky-950/70 border border-sky-700/60 text-[11px] font-bold text-sky-200" data-pod="startup">🚀 Startup Truth</button>
+          <button type="button" class="pod-preset px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-700/60 text-[11px] font-bold text-rose-200" data-pod="life">🔥 Life Reality</button>
+          <button type="button" class="pod-preset px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-700/60 text-[11px] font-bold text-emerald-200" data-pod="fitness">💪 Fitness Secret</button>
+          <button type="button" class="pod-preset px-2.5 py-1 rounded-lg bg-indigo-950/70 border border-indigo-700/60 text-[11px] font-bold text-indigo-200" data-pod="peace">🙏 Gita &amp; Peace</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2.5">
+          <div>
+            <label for="podSpeakerInput" class="block text-[10px] font-bold text-slate-400 mb-1">Host Name (H:)</label>
+            <input id="podSpeakerInput" type="text" value="Apex Podcast" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div>
+            <label for="podHostVoice" class="block text-[10px] font-bold text-slate-400 mb-1">Host Voice</label>
+            <select id="podHostVoice" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs font-bold text-white"></select>
+          </div>
+          <div>
+            <label for="podGuestInput" class="block text-[10px] font-bold text-slate-400 mb-1">Guest Name (G:)</label>
+            <input id="podGuestInput" type="text" value="Dr. Mehta" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div>
+            <label for="podGuestVoice" class="block text-[10px] font-bold text-slate-400 mb-1">Guest Voice</label>
+            <select id="podGuestVoice" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs font-bold text-white"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+          <div class="col-span-2">
+            <label for="podTopicInput" class="block text-[10px] font-bold text-slate-400 mb-1">Episode Hook Title</label>
+            <input id="podTopicInput" type="text" value="अमीर और गरीब की सोच में फ़र्क" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div>
+            <label for="podWaveStyleSelect" class="block text-[10px] font-bold text-slate-400 mb-1">Waveform Style</label>
+            <select id="podWaveStyleSelect" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-xs font-bold text-white">
+              <option value="bars" selected>Neon Bars</option>
+              <option value="circle">Circular Ring</option>
+              <option value="mirror">Center Mirror</option>
+              <option value="line">Pulse Line</option>
+            </select>
+          </div>
+          <div class="flex items-end gap-1.5">
+            <label class="flex-1 text-center py-1.5 px-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">
+              🖼️ Host
+              <input id="inpPodAvatar" type="file" accept="image/*" class="hidden" />
+            </label>
+            <label class="flex-1 text-center py-1.5 px-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200 cursor-pointer">
+              🖼️ Guest
+              <input id="inpPodGuestAvatar" type="file" accept="image/*" class="hidden" />
+            </label>
+            <label class="flex items-center gap-1 text-[10px] text-sky-300 bg-slate-900 px-2 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
+              <input id="chkPodVerified" type="checkbox" class="accent-sky-400" checked />
+              <span>✔</span>
+            </label>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <div>
+            <label for="podEpInput" class="block text-[10px] font-bold text-slate-400 mb-1">Episode Badge</label>
+            <input id="podEpInput" type="text" value="EP. 01" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div>
+            <label for="podOutroInput" class="block text-[10px] font-bold text-slate-400 mb-1">Final Scene Outro CTA</label>
+            <input id="podOutroInput" type="text" value="🔔 Follow for Part 2" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+        </div>
+        <label for="podQuoteInput" class="block text-[11px] font-bold text-slate-400 mb-1">Podcast Script (Optional H: / G: for 2-speaker interview)</label>
+        <textarea id="podQuoteInput" rows="5" class="w-full rounded-xl bg-slate-900 border border-slate-700 p-3 text-xs text-slate-100 leading-relaxed">H: सर, अमीर और गरीब की सोच में सबसे बड़ा फ़र्क क्या होता है?
+G: अमीर इंसान समय बचाने के लिए पैसा खर्च करता है, और गरीब इंसान पैसा बचाने के लिए अपना कीमती समय खर्च कर देता है।
+G: जो लोग रोज़ 1% बेहतर बनने पर ध्यान देते हैं, एक साल में वे बाकी दुनिया से 37 गुना आगे निकल जाते हैं।</textarea>
+        <button id="btnBuildPodcast" type="button" class="mt-3 w-full py-2.5 rounded-xl btn-grad text-xs font-extrabold text-white">🎙️ Render Podcast Waveform Reel</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: TEMPLATES GALLERY & PRO PLAN PAGE -->
+    <section id="page-pro" class="app-page hidden lg:col-span-12 flex flex-col gap-4">
+      <div class="glass rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-black text-amber-400">🎨 Viral Templates Gallery (12 Ready Presets)</h2>
+            <p class="text-xs text-slate-300">Click any template to load its script, voice style, font, beat, and transitions straight into the Studio.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="tpl-cat-btn tab-active px-2.5 py-1 rounded-lg border border-slate-700 text-[11px] font-bold" data-cat="all">All (12)</button>
+            <button type="button" class="tpl-cat-btn px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900 text-[11px] font-bold text-slate-300" data-cat="shayari">Shayari &amp; Quotes</button>
+            <button type="button" class="tpl-cat-btn px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900 text-[11px] font-bold text-slate-300" data-cat="facts">Facts &amp; Tech</button>
+            <button type="button" class="tpl-cat-btn px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900 text-[11px] font-bold text-slate-300" data-cat="business">Business &amp; Money</button>
+            <button type="button" class="tpl-cat-btn px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900 text-[11px] font-bold text-slate-300" data-cat="lifestyle">Lifestyle &amp; Life</button>
+          </div>
+        </div>
+        <div id="templatesGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass rounded-2xl p-5 border border-slate-800">
+          <div class="text-xs font-extrabold uppercase text-slate-400 mb-1">Free Starter + App Bonus</div>
+          <div class="text-2xl font-black text-white mb-3">5 Free Videos <span class="text-xs font-normal text-emerald-400">(+10 with VaultChat App)</span></div>
+          <ul class="text-xs text-slate-300 space-y-2 mb-3">
+            <li>🎁 <strong>5 Free Videos</strong> on new Gmail Sign Up</li>
+            <li>📱 <strong>10 और फ्री वीडियो चाहिए?</strong> हमारा <strong>VaultChat Pro App</strong> यूज करें</li>
+            <li>✅ 720p HD Export + Chat Story + Podcast Wave</li>
+            <li>⚠️ Subtle "Made with ShortsForge" corner tag</li>
+          </ul>
+          <div class="rounded-xl bg-emerald-950/60 border border-emerald-500/40 p-3 mb-3 space-y-2">
+            <div class="text-[11px] font-bold text-emerald-300">🔥 +10 Extra Free Videos पाने के लिए ऐप डाउनलोड/यूज करें:</div>
+            <div class="flex flex-wrap gap-2">
+              <a id="lnkVaultChatWebPage" href="https://shab98446-tech.github.io/Vaultchat-v2/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white">🌐 Open VaultChat App</a>
+              <a id="lnkVaultChatApkPage" href="https://github.com/shab98446-tech/Vaultchat-v2/releases/latest/download/VaultChat.Pro.apk" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-xs font-bold text-emerald-200">⬇️ APK</a>
+            </div>
+          </div>
+          <button type="button" id="btnClaimAppBonusPage" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-emerald-700 border border-emerald-500/50 text-xs font-extrabold text-emerald-300">✅ ऐप यूज कर लिया — +10 Free Videos लें</button>
+        </div>
+        <div class="glass rounded-2xl p-5 border border-amber-500/50">
+          <div class="text-xs font-extrabold uppercase text-amber-400 mb-1">Creator Pro — Monthly</div>
+          <div id="proPricePageDisplay" class="text-2xl font-black text-white mb-3">₹79 <span class="text-xs font-normal text-slate-400">/ Month (30 Days Regular)</span></div>
+          <ul class="text-xs text-slate-200 space-y-2 mb-4">
+            <li>👑 <strong>Unlimited Videos</strong> for 1 Full Month</li>
+            <li>👑 <strong>1080p Full HD</strong> + <strong>Zero Watermark</strong></li>
+            <li>👑 <strong>2 Min, 3 Min &amp; 5 Min</strong> Long YouTube Videos</li>
+            <li>👑 <strong>Custom Channel Logo &amp; Subscribe Outro</strong></li>
+          </ul>
+          <button type="button" id="btnOpenProFromPage" class="w-full py-2.5 rounded-xl btn-grad text-xs font-extrabold text-white">👑 Get ₹79/mo Plan (Demo: PRO2026)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: SAVED PROJECTS FULL PAGE -->
+    <section id="page-projects" class="app-page hidden lg:col-span-12 flex flex-col gap-4">
+      <div class="glass rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base font-black text-emerald-400">📂 My Saved Video Projects</h2>
+            <p class="text-xs text-slate-400">Reload any saved script, style, or scene timeline in 1 click.</p>
+          </div>
+          <button type="button" id="btnNewProjectBack" class="px-3 py-1.5 rounded-xl btn-grad text-xs font-extrabold text-white">+ Back to Studio</button>
+        </div>
+        <div id="savedProjectsPageGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Video Stage & Export Controls -->
+    <section id="livePreviewCol" class="lg:col-span-5 flex flex-col gap-4">
+      <div class="glass rounded-2xl p-4 sticky top-20">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Live Studio Preview</span>
+          <span id="timeReadout" class="text-xs font-mono text-amber-400 font-bold">00.0s / 30.0s</span>
+        </div>
+
+        <!-- Stage Wrapper -->
+        <div class="w-full bg-black/70 rounded-2xl p-2 flex items-center justify-center border border-slate-800 overflow-hidden">
+          <div id="canvasFrame" class="relative w-full max-w-[300px] aspect-[9/16] rounded-xl overflow-hidden shadow-2xl bg-slate-950">
+            <canvas id="studioCanvas" class="w-full h-full block"></canvas>
+            <!-- Platform Safe Zone Guide -->
+            <div id="safeZoneOverlay" class="pointer-events-none absolute inset-0 flex flex-col justify-between p-3">
+              <div class="flex justify-between items-center text-[10px] font-bold text-white/50">
+                <span class="bg-black/40 px-2 py-0.5 rounded-full">SAFE AREA</span>
+                <span class="bg-black/40 px-2 py-0.5 rounded-full">NO WATERMARK</span>
+              </div>
+              <div class="flex justify-end">
+                <div class="flex flex-col gap-2 items-center text-[10px] text-white/40 bg-black/30 p-1.5 rounded-xl mb-10">
+                  <span>❤️</span><span>💬</span><span>↗️</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playback & Render Controls -->
+        <div class="mt-3">
+          <input id="seekSlider" type="range" min="0" max="30" step="0.1" value="0" class="w-full accent-amber-400 cursor-pointer" />
+          <div class="flex items-center justify-between gap-2 mt-2">
+            <button id="btnPlayPause" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-bold text-xs text-white transition">▶️ Play Preview</button>
+            <button id="btnRestart" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-bold text-xs text-slate-200 transition">⏮️ Restart</button>
+          </div>
+        </div>
+
+        <!-- Export Progress & Download Box -->
+        <div id="exportStatusBox" class="hidden mt-3 p-3 rounded-xl bg-slate-900 border border-amber-500/40">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span id="exportStatusText" class="text-amber-300">Rendering video...</span>
+            <span id="exportPct" class="text-slate-200">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="exportBar" class="h-full btn-grad transition-all duration-150" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div id="downloadReadyBox" class="hidden mt-3 p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs">
+          <div class="font-extrabold text-emerald-300 mb-1">✅ Video Ready for IG, FB &amp; YouTube!</div>
+          <p class="text-slate-300 mb-2">No watermark, safe audio, and exact short-video dimensions.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <a id="downloadLink" download="ShortsForge_40s.webm" class="block text-center py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition cursor-pointer">⬇️ Save Video</a>
+            <button id="btnShareVideo" type="button" class="py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black transition">📤 Share Reel</button>
+          </div>
+        </div>
+        <button id="btnDownloadThumb" type="button" class="mt-2.5 w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300 transition">🖼️ Download Viral Thumbnail (PNG)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- API Settings Modal -->
+  <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-5 border border-slate-700">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-base text-amber-400">⚙️ Optional Free AI &amp; Stock Keys</h3>
+        <button id="btnCloseApi" type="button" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 mb-3 leading-relaxed">The studio already works 100% without keys. Add your free keys below if you want AI-generated scripts (OpenRouter) or real HD stock videos (Pixabay).</p>
+      <div class="flex flex-col gap-3">
+        <div>
+          <label for="inpOpenRouter" class="block text-[11px] font-bold text-slate-400 mb-1">OpenRouter API Key (Optional)</label>
+          <input id="inpOpenRouter" type="password" placeholder="sk-or-v1-..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-100" />
+        </div>
+        <div>
+          <label for="inpPixabay" class="block text-[11px] font-bold text-slate-400 mb-1">Pixabay API Key (Optional HD Stock Clips)</label>
+          <input id="inpPixabay" type="password" placeholder="Your Pixabay Key" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-100" />
+        </div>
+        <div>
+          <label for="inpElevenLabs" class="block text-[11px] font-bold text-slate-400 mb-1">ElevenLabs API Key (Optional Ultra-Human AI Voice)</label>
+          <input id="inpElevenLabs" type="password" placeholder="sk_... (Free 10k chars/mo human voice)" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-100" />
+        </div>
+        <div>
+          <label for="inpWorkerUrl" class="block text-[11px] font-bold text-slate-400 mb-1">Master Proxy Worker URL (Optional Zero-Key Pro Backend)</label>
+          <input id="inpWorkerUrl" type="url" placeholder="https://your-worker.workers.dev" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-100" />
+        </div>
+        <div>
+          <label for="inpEmailHookUrl" class="block text-[11px] font-bold text-slate-400 mb-1">Gmail Verification Email Webhook URL (Optional Live Mailer)</label>
+          <input id="inpEmailHookUrl" type="url" placeholder="https://your-worker.workers.dev/send-verify" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-100" />
+        </div>
+        <button id="btnSaveApi" type="button" class="w-full py-2.5 rounded-xl btn-grad text-xs font-extrabold text-white">💾 Save Keys</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gmail Sign Up / Login / Verification Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-5 border border-sky-500/40">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-black text-base text-sky-400">🔐 Gmail Sign Up &amp; Login</h3>
+        <button id="btnCloseAuth" type="button" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <div id="authGateBanner" class="mb-3 rounded-xl bg-sky-950/60 border border-sky-500/40 px-3 py-2 text-[11px] font-bold text-sky-200">🎁 काम शुरू करने से पहले Gmail से Sign Up करें — तुरंत 5 Free Videos पाएं!</div>
+      <div id="authTabs" class="grid grid-cols-2 gap-2 mb-3">
+        <button type="button" id="tabAuthSignup" class="tab-active py-1.5 rounded-xl border border-slate-700 text-xs font-bold">Sign Up (Gmail)</button>
+        <button type="button" id="tabAuthLogin" class="py-1.5 rounded-xl border border-slate-800 bg-slate-900 text-xs font-bold text-slate-300">Login</button>
+      </div>
+
+      <!-- Sign Up / Login Form -->
+      <div id="authFormBox" class="flex flex-col gap-2.5">
+        <div id="authNameWrap">
+          <label for="inpAuthName" class="block text-[11px] font-bold text-slate-400 mb-1">Full Name</label>
+          <input id="inpAuthName" type="text" placeholder="Your Name" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+        </div>
+        <div>
+          <label for="inpAuthEmail" class="block text-[11px] font-bold text-slate-400 mb-1">Gmail Address</label>
+          <input id="inpAuthEmail" type="email" placeholder="example@gmail.com" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+        </div>
+        <div>
+          <label for="inpAuthPass" class="block text-[11px] font-bold text-slate-400 mb-1">Password</label>
+          <input id="inpAuthPass" type="password" placeholder="Min 6 characters" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white" />
+        </div>
+        <button id="btnAuthSubmit" type="button" class="mt-1 w-full py-2.5 rounded-xl btn-grad text-xs font-extrabold text-white">✉️ Send Gmail Verification &amp; Sign Up</button>
+      </div>
+
+      <!-- Verification Pending Box -->
+      <div id="authVerifyBox" class="hidden flex-col gap-2.5">
+        <div id="authVerifyNotice" class="rounded-xl bg-sky-950/60 border border-sky-700/60 p-3 text-xs text-sky-200 leading-relaxed"></div>
+        <div>
+          <label for="inpVerifyCode" class="block text-[11px] font-bold text-slate-400 mb-1">Enter 6-Digit Verification Code</label>
+          <input id="inpVerifyCode" type="text" maxlength="6" placeholder="e.g. 482910" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-white tracking-widest font-mono" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnVerifyConfirm" type="button" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black">✅ Verify Gmail</button>
+          <button id="btnResendVerify" type="button" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">🔄 Resend</button>
+        </div>
+      </div>
+
+      <!-- Logged-in Account View -->
+      <div id="authLoggedInBox" class="hidden flex-col gap-3">
+        <div class="rounded-xl bg-emerald-950/50 border border-emerald-500/40 p-3 text-xs">
+          <div class="font-extrabold text-emerald-300">✅ Verified Gmail Account</div>
+          <div id="authUserInfo" class="text-slate-200 mt-1"></div>
+        </div>
+        <button id="btnAuthLogout" type="button" class="w-full py-2 rounded-xl bg-rose-900/60 hover:bg-rose-800 border border-rose-700 text-xs font-bold text-rose-100">🚪 Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro Plan Modal -->
+  <div id="proModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-5 border border-amber-500/40">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-black text-base text-amber-400">👑 ShortsForge Pro — Creator Plan</h3>
+        <button id="btnClosePro" type="button" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <div id="proPlanStatus" class="text-xs font-bold text-slate-300 mb-2">Current Plan: Free (5 Videos on Sign Up)</div>
+      <div id="proCreditsBox" class="rounded-xl bg-emerald-950/50 border border-emerald-500/40 p-2.5 text-xs text-emerald-200 mb-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span id="creditsCountLabel" class="font-extrabold">🎟️ Free Videos Left: 5</span>
+          <button id="btnClaimAppBonus" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">✅ Claim +10 Bonus</button>
+        </div>
+        <div id="vaultChatPromoRow" class="pt-1.5 border-t border-emerald-500/30 flex items-center justify-between gap-2 text-[11px]">
+          <span class="text-emerald-300">📱 10 और फ्री वीडियो के लिए VaultChat App यूज करें:</span>
+          <div class="flex gap-1.5 shrink-0">
+            <a id="lnkVaultChatWebModal" href="https://shab98446-tech.github.io/Vaultchat-v2/" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold">Open App</a>
+            <a id="lnkVaultChatApkModal" href="https://github.com/shab98446-tech/Vaultchat-v2/releases/latest/download/VaultChat.Pro.apk" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-200 font-bold">APK</a>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-xs text-slate-200 space-y-1.5 mb-3">
+        <div id="proPriceModalDisplay" class="font-extrabold text-amber-300">✨ Regular Monthly Plan — ₹79 / Month:</div>
+        <div>✅ <strong>Unlimited Videos</strong> for 1 Full Month</div>
+        <div>✅ <strong>1080p Full HD</strong> Export + <strong>Zero Watermark</strong></div>
+        <div>✅ <strong>2 Min, 3 Min &amp; 5 Min</strong> Long YouTube Videos</div>
+        <div>✅ <strong>Custom Channel Logo &amp; Subscribe Outro</strong></div>
+      </div>
+      <div class="flex gap-2 mb-3">
+        <input id="inpProCode" type="text" placeholder="Enter Activation Code (e.g. PRO2026)" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs text-slate-100 uppercase" />
+        <button id="btnActivatePro" type="button" class="px-4 py-2 rounded-xl btn-grad text-xs font-extrabold text-white">Unlock</button>
+      </div>
+      <div class="flex items-center justify-between text-[11px] text-slate-400">
+        <span>Demo Code: <strong class="text-amber-300">PRO2026</strong></span>
+        <button id="btnRevokePro" type="button" class="text-rose-400 hover:underline hidden">Switch to Free</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Projects Modal -->
+  <div id="projectsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-5 border border-slate-700">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-base text-emerald-400">📂 Saved Video Projects</h3>
+        <button id="btnCloseProjects" type="button" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <div id="savedProjectsList" class="flex flex-col gap-2 max-h-72 overflow-y-auto text-xs text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-800 border border-amber-400/50 text-xs font-bold text-amber-200 shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    const MAX_DURATION = 300;
+    const PALETTES = [
+      ["#0f172a", "#312e81", "#f59e0b"],
+      ["#18181b", "#7c2d12", "#fb923c"],
+      ["#042f2e", "#0f766e", "#2dd4bf"],
+      ["#1e1b4b", "#831843", "#f472b6"],
+      ["#090d16", "#1d4ed8", "#38bdf8"]
+    ];
+
+    const state = {
+      prompt: "5 strange places on earth",
+      duration: 30,
+      ratio: "9:16",
+      captionStyle: "karaoke",
+      transition: "zoom",
+      quality: "720",
+      autoDuck: true,
+      splitScreen: false,
+      waveform: false,
+      visualMode: "standard",
+      fontFamily: "Inter",
+      dualSub: false,
+      lastExportBlob: null,
+      lastExportFile: "ShortsForge_Video.webm",
+      chatLeft: "Priya",
+      chatRight: "Aarav",
+      chatTheme: "whatsapp",
+      chatPop: true,
+      chatBgImg: null,
+      chatBgVid: null,
+      podWaveStyle: "bars",
+      podAvatarImg: null,
+      podGuestAvatarImg: null,
+      podVerified: true,
+      podEp: "EP. 01",
+      podOutro: "🔔 Follow for Part 2",
+      isPro: false,
+      channelName: "",
+      channelLogoImg: null,
+      customMusicBuf: null,
+      music: "upbeat",
+      musicVol: 0.18,
+      safeZone: true,
+      playing: false,
+      currentTime: 0,
+      rendering: false,
+      scenes: [],
+      rafId: null,
+      lastTick: 0,
+      audioCtx: null,
+      musicGain: null,
+      musicInterval: null,
+      lastRenderedScene: -1,
+      lastSpokenScene: -1,
+      deviceVoiceActive: false
+    };
+
+    const canvas = document.getElementById("studioCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("opacity-0"), 2400);
+    }
+
+    function getCanvasDims(ratio) {
+      const hd = state.isPro && state.quality === "1080";
+      if (ratio === "1:1") return hd ? { w: 1080, h: 1080 } : { w: 720, h: 720 };
+      if (ratio === "16:9") return hd ? { w: 1920, h: 1080 } : { w: 1280, h: 720 };
+      return hd ? { w: 1080, h: 1920 } : { w: 720, h: 1280 };
+    }
+
+    function applyRatioLayout() {
+      const frame = document.getElementById("canvasFrame");
+      const dims = getCanvasDims(state.ratio);
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+      frame.classList.remove("aspect-[9/16]", "aspect-square", "aspect-video", "max-w-[300px]", "max-w-[360px]", "max-w-full");
+      if (state.ratio === "1:1") {
+        frame.classList.add("aspect-square", "max-w-[340px]");
+      } else if (state.ratio === "16:9") {
+        frame.classList.add("aspect-video", "max-w-full");
+      } else {
+        frame.classList.add("aspect-[9/16]", "max-w-[300px]");
+      }
+      document.getElementById("safeZoneOverlay").style.display = state.safeZone ? "flex" : "none";
+      renderFrame(state.currentTime);
+    }
+
+    function attachSceneVideo(sceneObj, videoUrl) {
+      if (!videoUrl || !sceneObj) return;
+      const vid = document.createElement("video");
+      vid.crossOrigin = "anonymous";
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.preload = "auto";
+      vid.src = videoUrl;
+      vid.addEventListener("loadeddata", () => {
+        sceneObj.mediaVid = vid;
+        sceneObj.mediaType = "video";
+        if (state.playing || state.rendering) vid.play().catch(() => {});
+        renderFrame(state.currentTime);
+      });
+    }
+
+    function isShayariPrompt(txt) {
+      const t = String(txt || "");
+      return /shayari|shayri|ghazal|gazal|sher|kavita|poetry|शायरी|ग़ज़ल|कविता|अर्ज़/i.test(t)
+        || (document.getElementById("voiceSpeedSelect")?.value === "shayari")
+        || (t.split(/\n|\||\//).filter(x => x.trim().length > 8).length >= 2);
+    }
+
+    function getEffectiveVoiceSpeed() {
+      const val = document.getElementById("voiceSpeedSelect")?.value || "1.0";
+      return val === "shayari" ? 0.86 : (Number(val) || 1.0);
+    }
+
+    function formatPoeticSpeech(text, poetic) {
+      let t = String(text || "").replace(/\s+/g, " ").trim();
+      if (!poetic) return t;
+      return t
+        .replace(/[,،]/g, "... ")
+        .replace(/[।|\/]/g, "... ")
+        .replace(/\n+/g, "... ");
+    }
+
+    function buildSmartScenes(desc, totalSec) {
+      const clean = (desc || "5 strange places on earth").trim();
+      const clamped = Math.min(MAX_DURATION, Math.max(10, Number(totalSec) || 30));
+      const numMatch = clean.match(/\b([3-9]|1[0-5])\b/);
+      const autoCount = clamped >= 240 ? 12 : (clamped >= 150 ? 10 : (clamped >= 90 ? 8 : (clamped >= 50 ? 6 : (clamped >= 30 ? 5 : 4))));
+      const count = numMatch ? Math.min(15, Math.max(3, Number(numMatch[1]))) : autoCount;
+      const per = Number((clamped / count).toFixed(1));
+      const lower = clean.toLowerCase();
+
+      const lang = (document.getElementById("langSelect")?.value) || "hi";
+      const shayariMode = isShayariPrompt(clean);
+      if (shayariMode) {
+        const rawLines = clean
+          .replace(/^(motivational|sad|love|romantic|hindi|urdu)?\s*(shayari|shayri|ghazal|poetry)[:\-\s]*/i, "")
+          .split(/\n|\||\//)
+          .map(l => l.trim())
+          .filter(l => l.length > 4);
+        const poeticQueries = ["moonlight night sky", "rain window aesthetic", "sunset silhouette", "burning candle dark", "rose petals dark"];
+        const builtInShers = [
+          { title: "अर्ज़ किया है...", caption: "ख़ामोश लबों पर भी एक कहानी होती है, हर मुस्कान के पीछे कोई रवानी होती है।" },
+          { title: "ज़िंदगी का सफ़र", caption: "मंज़िलें उन्हीं को मिलती हैं जिनके सपनों में जान होती है, पंखों से कुछ नहीं होता हौसलों से उड़ान होती है।" },
+          { title: "दिल की बात", caption: "वक़्त के साथ बदलना सीखो या वक़्त बदलना सीखो, मजबूरियों को मत कोसो हर हाल में चलना सीखो।" },
+          { title: "एक एहसास", caption: "सुकून मिलता है दो लफ़्ज़ कागज़ पर उतार कर, कह भी देते हैं सब कुछ और आवाज़ भी नहीं होती।" }
+        ];
+        const useCustomLines = rawLines.length >= 2;
+        const shayariCount = useCustomLines ? rawLines.length : Math.min(4, Math.max(3, builtInShers.length));
+        const sPer = Number((clamped / shayariCount).toFixed(1));
+        return Array.from({ length: shayariCount }, (_, idx) => {
+          const line = useCustomLines ? rawLines[idx] : builtInShers[idx % builtInShers.length].caption;
+          const ttl = useCustomLines ? (idx === 0 ? "अर्ज़ किया है..." : `शेर • 0${idx + 1}`) : builtInShers[idx % builtInShers.length].title;
+          return {
+            id: "sc_" + (idx + 1),
+            title: ttl,
+            caption: line,
+            badge: "SHAYARI",
+            query: poeticQueries[idx % poeticQueries.length],
+            duration: sPer,
+            isFallback: false,
+            isShayari: true,
+            palette: PALETTES[(idx + 3) % PALETTES.length],
+            mediaImg: null,
+            mediaVid: null,
+            mediaType: "motion"
+          };
+        });
+      }
+      let presets = null;
+      if (lower.includes("strange") && lower.includes("place")) {
+        presets = lang === "hi" ? [
+          { title: "1. सोकोट्रा आइलैंड", caption: "यमन का यह अनोखा द्वीप अपने एलियन जैसे ड्रैगन ब्लड पेड़ों के लिए मशहूर है।", query: "Socotra dragon blood tree" },
+          { title: "2. नर्क का दरवाज़ा", caption: "तुर्कमेनिस्तान का यह विशाल गड्ढा पिछले 50 सालों से लगातार आग में जल रहा है।", query: "Darvaza gas crater fire" },
+          { title: "3. सालार दे उयूनी", caption: "बोलिविया का यह नमक का मैदान बारिश में दुनिया का सबसे बड़ा आईना बन जाता है।", query: "Salar de Uyuni mirror" },
+          { title: "4. इंद्रधनुषी पहाड़", caption: "चीन के झांग्ये डैनक्सिया पहाड़ प्राकृतिक लाल, सुनहरे और नीले रंगों से चमकते हैं।", query: "Zhangye Danxia rainbow mountains" },
+          { title: "5. ब्लड फॉल्स", caption: "अंटार्कटिका में सफेद बर्फ के बीच से खून जैसा लाल झरना लगातार बहता है।", query: "Blood Falls Antarctica" },
+          { title: "6. जुगनू की गुफा", caption: "न्यूज़ीलैंड की वाइटोमो गुफाएं अंदर से तारों भरे आसमान की तरह चमकती हैं।", query: "Waitomo glowworm caves" }
+        ] : [
+          { title: "1. SOCOTRA ISLAND", caption: "Alien-looking dragon blood trees in Yemen that exist nowhere else on Earth.", query: "Socotra dragon blood tree" },
+          { title: "2. DOOR TO HELL", caption: "A giant fiery crater in Turkmenistan burning non-stop for over 50 years.", query: "Darvaza gas crater fire" },
+          { title: "3. SALAR DE UYUNI", caption: "Bolivia's massive salt flat turns into the world's largest sky mirror.", query: "Salar de Uyuni mirror" },
+          { title: "4. RAINBOW MOUNTAINS", caption: "Zhangye Danxia in China glows with natural red, gold, and blue stripes.", query: "Zhangye Danxia rainbow mountains" },
+          { title: "5. BLOOD FALLS", caption: "In Antarctica, iron-rich water pours out like crimson blood over white ice.", query: "Blood Falls Antarctica" },
+          { title: "6. GLOWWORM CAVES", caption: "Waitomo Caves in New Zealand shine like a starry night sky underground.", query: "Waitomo glowworm caves" }
+        ];
+      }
+
+      return Array.from({ length: count }, (_, idx) => {
+        const p = presets && presets[idx] ? presets[idx] : {
+          title: idx === 0 ? clean.toUpperCase().slice(0, 28) : `POINT #${idx + 1}`,
+          caption: idx === 0 ? `Let's explore ${clean} in ${clamped} seconds!` : `Amazing fact #${idx + 1} about ${clean.split(/\s+/).slice(0, 4).join(" ")}.`,
+          query: clean.split(/\s+/).slice(0, 4).join(" ")
+        };
+        return {
+          id: "sc_" + (idx + 1),
+          title: p.title,
+          caption: p.caption,
+          badge: `SCENE 0${idx + 1}`,
+          query: p.query,
+          duration: per,
+          palette: PALETTES[idx % PALETTES.length],
+          isFallback: !(presets && presets[idx]),
+          mediaImg: null,
+          mediaVid: null,
+          mediaType: "motion"
+        };
+      });
+    }
+
+    const VISUAL_STOPWORDS = new Set([
+      "the","and","for","with","about","from","into","that","this","what","when","where","which",
+      "how","why","who","top","best","amazing","facts","fact","strange","weird","places","things",
+      "video","shorts","reels","seconds","minute","bare","mein","kya","hai","hain","kaise","kyu",
+      "aur","par","btao","batao","bnao","bana","ek","ka","ki","ke","ko","se","me","on","in","of","to"
+    ]);
+
+    function extractVisualKeywords(txt) {
+      return String(txt || "")
+        .replace(/[0-9.,!?:;"'()\[\]]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(w => w.length > 2 && !VISUAL_STOPWORDS.has(w.toLowerCase()));
+    }
+
+    async function fetchSingleSceneVisual(sceneObj, i, fallbackDesc, pxKey, usedClips, usedImgs) {
+      const rawQuery = (sceneObj.query || fallbackDesc || "nature").trim();
+      const kw = extractVisualKeywords(rawQuery);
+      const cleanQ = kw.length ? kw.slice(0, 3).join(" ") : rawQuery;
+      const isDevanagari = /[\u0900-\u097F]/.test(cleanQ);
+      const searchHost = isDevanagari ? "hi.wikipedia.org" : "en.wikipedia.org";
+
+      // 1. Fetch exact-rank Wikipedia topic photo & detailed fact first (so fallback scenes get real concrete topics)
+      try {
+        const fetchWiki = async (host, qText) => {
+          const wUrl = `https://${host}/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(qText)}&gsrlimit=12&prop=pageimages|extracts&exintro=1&explaintext=1&exsentences=3&piprop=thumbnail|original&pithumbsize=900&format=json&origin=*`;
+          const wRes = await fetch(wUrl);
+          if (!wRes.ok) return [];
+          const wData = await wRes.json();
+          return Object.values(wData?.query?.pages || {}).sort((a, b) => (a.index || 999) - (b.index || 999));
+        };
+        let pages = await fetchWiki(searchHost, cleanQ);
+        if (!pages.length && searchHost !== "en.wikipedia.org") {
+          pages = await fetchWiki("en.wikipedia.org", cleanQ);
+        }
+        const validPhoto = (p) => {
+          const u = p?.thumbnail?.source || p?.original?.source || "";
+          return u && !/\.svg($|\?)|flag|logo|icon|map|commons-logo/i.test(u);
+        };
+        const photoPages = pages.filter(validPhoto);
+        let best = null;
+        if (sceneObj.isFallback && photoPages.length > 1) {
+          best = photoPages.find(p => !usedImgs.has(p.thumbnail?.source || p.original?.source)) || photoPages[i % photoPages.length];
+        } else {
+          best = photoPages[0] || pages[0];
+        }
+        if (best) {
+          if (!getStoredKey("sf_openrouter") && best.extract && sceneObj.isFallback) {
+            const cleanExt = best.extract.replace(/\s+/g, " ").trim().slice(0, 200);
+            if (cleanExt.length > 35) {
+              sceneObj.title = String(best.title || sceneObj.title).toUpperCase().slice(0, 26);
+              sceneObj.caption = cleanExt;
+              sceneObj.query = String(best.title || cleanQ);
+              sceneObj.isFallback = false;
+              renderScenesEditor();
+            }
+          }
+          const imgUrl = best.thumbnail?.source || best.original?.source;
+          if (imgUrl && !/\.svg($|\?)/i.test(imgUrl)) {
+            usedImgs.add(imgUrl);
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => { sceneObj.mediaImg = img; renderFrame(state.currentTime); };
+            img.src = imgUrl;
+          }
+        }
+      } catch (_e) {}
+
+      // 2. If Pixabay Key is set, fetch REAL HD MP4 Video Clip matching the concrete scene topic!
+      if (pxKey) {
+        try {
+          const vWords = extractVisualKeywords(sceneObj.query || sceneObj.title || cleanQ);
+          const candidates = [
+            vWords.slice(0, 2).join(" "),
+            vWords.slice(0, 1).join(" "),
+            vWords.slice(-2).join(" ")
+          ].filter(Boolean);
+          for (const qStr of candidates) {
+            const vRes = await fetch(`https://pixabay.com/api/videos/?key=${encodeURIComponent(pxKey)}&q=${encodeURIComponent(qStr)}&per_page=5`);
+            if (!vRes.ok) continue;
+            const vData = await vRes.json();
+            const hits = vData?.hits || [];
+            const unused = hits.find(h => {
+              const u = h?.videos?.small?.url || h?.videos?.medium?.url || h?.videos?.tiny?.url;
+              return u && !usedClips.has(u);
+            }) || hits[0];
+            const clipUrl = unused?.videos?.small?.url || unused?.videos?.medium?.url || unused?.videos?.tiny?.url;
+            if (clipUrl) {
+              usedClips.add(clipUrl);
+              attachSceneVideo(sceneObj, clipUrl);
+              break;
+            }
+          }
+        } catch (_e) {}
+      }
+    }
+
+    async function fetchRealTopicVisuals(scenes, fallbackDesc, pxKey) {
+      const usedClips = new Set();
+      const usedImgs = new Set();
+      for (let i = 0; i < scenes.length; i++) {
+        if (scenes[i].mediaVid || scenes[i].mediaImg) continue;
+        await fetchSingleSceneVisual(scenes[i], i, fallbackDesc, pxKey, usedClips, usedImgs);
+      }
+    }
+
+    async function generateFromDescription() {
+      const desc = document.getElementById("promptInput").value.trim() || state.prompt;
+      state.prompt = desc;
+      state.duration = Math.min(MAX_DURATION, Number(document.getElementById("durationSelect").value) || 30);
+      document.getElementById("seekSlider").max = state.duration;
+      document.getElementById("totalDurBadge").textContent = `${state.duration}s / 300s Max`;
+
+      const orKey = getStoredKey("sf_openrouter");
+      const pxKey = getStoredKey("sf_pixabay");
+
+      let scenes = buildSmartScenes(desc, state.duration);
+
+      if (orKey) {
+        try {
+          showToast("🤖 Writing topic script & voiceover...");
+          const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + orKey },
+            body: JSON.stringify({
+              model: "openai/gpt-4o-mini",
+              messages: [{
+                role: "user",
+                content: isShayariPrompt(desc)
+                  ? `Write ${scenes.length} soulful, rhythmic 2-line Hindi/Urdu shayari couplets (shers) in Devanagari script on the theme "${desc}". Return a strict JSON array of objects with: "title" (poetic 2-3 word heading), "caption" (the 2-line shayari with comma pause), and "query" (2-3 word English aesthetic visual query like "moonlight night", "rain window").`
+                  : `Create a detailed, engaging ${scenes.length}-scene short video script in ${((document.getElementById("langSelect")?.value)==="hi") ? "natural Hindi (Devanagari script)" : "natural English"} (total ~${state.duration}s, up to 5 minutes) explaining "${desc}" in full detail with real facts/steps. Return a strict JSON array of objects with: "title" (max 4 words), "caption" (rich detailed spoken narration, ${state.duration >= 120 ? "25-38" : "18-26"} words), and "query" (2-4 word English visual search query).`
+              }]
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const txt = data.choices?.[0]?.message?.content || "";
+            const match = txt.match(/\[[\s\S]*\]/);
+            if (match) {
+              const parsed = JSON.parse(match[0]);
+              parsed.slice(0, scenes.length).forEach((item, i) => {
+                if (item.title) scenes[i].title = String(item.title).toUpperCase();
+                if (item.caption) scenes[i].caption = String(item.caption);
+                if (item.query) scenes[i].query = String(item.query);
+              });
+            }
+          }
+        } catch (_e) {
+          showToast("⚠️ Using built-in topic script");
+        }
+      }
+
+      if (isShayariPrompt(desc)) {
+        const spdEl = document.getElementById("voiceSpeedSelect");
+        if (spdEl && spdEl.value !== "shayari") spdEl.value = "shayari";
+        const musEl = document.getElementById("musicSelect");
+        if (musEl && musEl.value === "upbeat") { musEl.value = "lofi"; state.music = "lofi"; }
+      }
+      state.scenes = scenes;
+      state.currentTime = 0;
+      document.getElementById("seekSlider").value = 0;
+      renderScenesEditor();
+      updateSocialMetadata(desc);
+      renderFrame(0);
+      showToast("🎬 Loading real topic clips & voiceover...");
+      fetchRealTopicVisuals(state.scenes, desc, pxKey);
+    }
+
+    function computeHookScore(desc) {
+      const txt = String(desc || "");
+      let score = 74;
+      if (/\b\d+\b/.test(txt)) score += 8;
+      if (/strange|secret|why|how|never|truth|shayari|शायरी|ख़ामोश|मंज़िल|फ़र्क|डर/i.test(txt)) score += 9;
+      if (/[?!]/.test(txt)) score += 4;
+      if (txt.length >= 25) score += 3;
+      score = Math.min(98, score);
+      const badge = document.getElementById("hookScoreBadge");
+      if (badge) {
+        badge.textContent = `🔥 ${score}/100 • ${score >= 88 ? "High Viral Retention" : "Good Hook"}`;
+      }
+    }
+
+    function updateSocialMetadata(desc) {
+      computeHookScore(desc);
+      const clean = (desc || "Amazing Short Video").trim();
+      const shortTitle = clean.length > 62 ? clean.slice(0, 59) + "..." : clean;
+      document.getElementById("socialTitle").textContent = `🔥 ${shortTitle} #Shorts`;
+      const words = clean.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/).filter(w => w.length > 3).slice(0, 4);
+      const tags = ["#Shorts", "#Reels", "#Viral", "#Trending", ...words.map(w => "#" + w)].join(" ");
+      document.getElementById("socialTags").textContent = `${clean}\n\nWatch till the end! Save & Share.\n${tags}`;
+    }
+
+    function renderScenesEditor() {
+      const box = document.getElementById("scenesList");
+      box.innerHTML = state.scenes.map((sc, idx) => `
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-amber-400">Scene ${idx + 1} (${sc.duration}s)</span>
+            <div class="flex items-center gap-2">
+              <label class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold cursor-pointer">
+                🎬 Upload Clip/Photo
+                <input type="file" accept="video/*,image/*" class="hidden scene-upload" data-idx="${idx}" />
+              </label>
+              <button type="button" class="scene-jump px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold" data-idx="${idx}">👁️ Preview</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" value="${sc.title.replace(/"/g, '&quot;')}" data-idx="${idx}" data-field="title" class="scene-input rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs font-bold text-white" />
+            <input type="text" value="${sc.caption.replace(/"/g, '&quot;')}" data-idx="${idx}" data-field="caption" class="scene-input rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200" />
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" value="${(sc.query || '').replace(/"/g, '&quot;')}" data-idx="${idx}" data-field="query" placeholder="Clip/Photo search keyword..." class="scene-input flex-1 rounded-lg bg-slate-950/70 border border-slate-800 px-2.5 py-1 text-[11px] text-amber-200" />
+            <button type="button" class="scene-refetch px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-amber-300" data-idx="${idx}">🔍 Match Clip</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".scene-input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = Number(e.target.dataset.idx);
+          const f = e.target.dataset.field;
+          if (state.scenes[i]) {
+            state.scenes[i][f] = e.target.value;
+            renderFrame(state.currentTime);
+          }
+        });
+      });
+
+      box.querySelectorAll(".scene-upload").forEach(inp => {
+        inp.addEventListener("change", e => {
+          const i = Number(e.target.dataset.idx);
+          const file = e.target.files?.[0];
+          if (!file || !state.scenes[i]) return;
+          if (file.type && file.type.startsWith("video/")) {
+            const url = URL.createObjectURL(file);
+            attachSceneVideo(state.scenes[i], url);
+            showToast(`🎬 Video clip added to Scene ${i + 1}`);
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+              state.scenes[i].mediaVid = null;
+              state.scenes[i].mediaImg = img;
+              renderFrame(state.currentTime);
+              showToast(`📷 Photo added to Scene ${i + 1}`);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      box.querySelectorAll(".scene-refetch").forEach(btn => {
+        btn.addEventListener("click", async e => {
+          const i = Number(e.target.dataset.idx);
+          const sc = state.scenes[i];
+          if (!sc) return;
+          sc.mediaVid = null;
+          sc.mediaImg = null;
+          showToast(`🔍 Matching visual for "${sc.query}"...`);
+          await fetchSingleSceneVisual(sc, i, state.prompt, getStoredKey("sf_pixabay"), new Set(), new Set());
+          renderFrame(state.currentTime);
+        });
+      });
+
+      box.querySelectorAll(".scene-jump").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const idx = Number(e.target.dataset.idx);
+          let t = 0;
+          for (let j = 0; j < idx; j++) t += state.scenes[j].duration;
+          state.currentTime = t + 0.05;
+          document.getElementById("seekSlider").value = state.currentTime;
+          renderFrame(state.currentTime);
+        });
+      });
+    }
+
+    function getSceneAtTime(t) {
+      let acc = 0;
+      for (let i = 0; i < state.scenes.length; i++) {
+        const sc = state.scenes[i];
+        if (t <= acc + sc.duration || i === state.scenes.length - 1) {
+          const localT = Math.max(0, t - acc);
+          const prog = Math.min(1, localT / Math.max(0.1, sc.duration));
+          return { scene: sc, index: i, prog, localT };
+        }
+        acc += sc.duration;
+      }
+      return null;
+    }
+
+    function roundRectPath(context, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      context.beginPath();
+      context.moveTo(x + rad, y);
+      context.lineTo(x + w - rad, y);
+      context.quadraticCurveTo(x + w, y, x + w, y + rad);
+      context.lineTo(x + w, y + h - rad);
+      context.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      context.lineTo(x + rad, y + h);
+      context.quadraticCurveTo(x, y + h, x, y + h - rad);
+      context.lineTo(x, y + rad);
+      context.quadraticCurveTo(x, y, x + rad, y);
+      context.closePath();
+    }
+
+    function wrapText(context, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || "").split(" ");
+      let line = "";
+      const lines = [];
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        if (context.measureText(testLine).width > maxWidth && n > 0) {
+          lines.push(line.trim());
+          line = words[n] + " ";
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((l, idx) => context.fillText(l, x, startY + idx * lineHeight));
+    }
+
+    function renderFrame(t) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const info = getSceneAtTime(t);
+      if (!info) return;
+      const { scene, index, prog, localT } = info;
+      const [c1, c2, accent] = scene.palette;
+
+      // Pause off-screen scene videos & sync active scene clip + device voice
+      state.scenes.forEach((sc, idx) => {
+        if (sc.mediaVid && idx !== index && !sc.mediaVid.paused) {
+          sc.mediaVid.pause();
+        }
+      });
+      if (index !== state.lastRenderedScene) {
+        state.lastRenderedScene = index;
+        if (scene.mediaVid && scene.mediaVid.readyState >= 1) {
+          try { scene.mediaVid.currentTime = Math.min(localT, Math.max(0, (scene.mediaVid.duration || 10) - 0.1)); } catch (_e) {}
+        }
+        if ((state.playing || state.rendering) && state.visualMode === "chat" && state.chatPop) {
+          playChatPopSound();
+        }
+        if (state.playing && state.deviceVoiceActive && state.lastSpokenScene !== index) {
+          state.lastSpokenScene = index;
+          const spd = getEffectiveVoiceSpeed();
+          const spoken = state.visualMode === "chat" ? scene.caption : (scene.title + ". " + scene.caption);
+          speakDeviceFallback(spoken, spd, scene.chatVoice);
+        }
+      }
+
+      // Dynamic gradient background
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Apply Scene Transition Transform (first 0.42s)
+      const trProg = Math.min(1, localT / 0.42);
+      ctx.save();
+      if (state.transition === "slide" && trProg < 1) {
+        ctx.translate((1 - trProg) * w * 0.25, 0);
+        ctx.globalAlpha = 0.25 + 0.75 * trProg;
+      } else if (state.transition === "fade" && trProg < 1) {
+        ctx.globalAlpha = trProg;
+      } else if (state.transition === "zoom" && trProg < 1) {
+        const z = 1.1 - 0.1 * trProg;
+        ctx.translate(w / 2, h / 2);
+        ctx.scale(z, z);
+        ctx.translate(-w / 2, -h / 2);
+      }
+
+      // Draw real video clip OR photo with smooth motion
+      if (scene.mediaVid && scene.mediaVid.readyState >= 2) {
+        if ((state.playing || state.rendering) && scene.mediaVid.paused) {
+          scene.mediaVid.play().catch(() => {});
+        }
+        const vw = scene.mediaVid.videoWidth || w;
+        const vh = scene.mediaVid.videoHeight || h;
+        const vAspect = vw / vh;
+        const canAspect = w / h;
+        let dw, dh;
+        if (vAspect > canAspect) { dh = h; dw = dh * vAspect; }
+        else { dw = w; dh = dw / vAspect; }
+        ctx.drawImage(scene.mediaVid, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        const darkOverlay = ctx.createLinearGradient(0, 0, 0, h);
+        darkOverlay.addColorStop(0, "rgba(0,0,0,0.42)");
+        darkOverlay.addColorStop(0.5, "rgba(0,0,0,0.22)");
+        darkOverlay.addColorStop(1, "rgba(0,0,0,0.75)");
+        ctx.fillStyle = darkOverlay;
+        ctx.fillRect(0, 0, w, h);
+      } else if (scene.mediaImg) {
+        const scale = 1.0 + prog * 0.12;
+        const imgAspect = scene.mediaImg.width / scene.mediaImg.height;
+        const canAspect = w / h;
+        let dw, dh;
+        if (imgAspect > canAspect) {
+          dh = h * scale;
+          dw = dh * imgAspect;
+        } else {
+          dw = w * scale;
+          dh = dw / imgAspect;
+        }
+        ctx.save();
+        ctx.globalAlpha = 0.72;
+        ctx.drawImage(scene.mediaImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        ctx.restore();
+        const darkOverlay = ctx.createLinearGradient(0, 0, 0, h);
+        darkOverlay.addColorStop(0, "rgba(0,0,0,0.45)");
+        darkOverlay.addColorStop(0.5, "rgba(0,0,0,0.25)");
+        darkOverlay.addColorStop(1, "rgba(0,0,0,0.75)");
+        ctx.fillStyle = darkOverlay;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      ctx.restore();
+      if (state.transition === "flash" && localT < 0.22) {
+        ctx.fillStyle = `rgba(255,255,255,${((1 - localT / 0.22) * 0.55).toFixed(2)})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Split-Screen Retention Mode (bottom half satisfying neon wave loop)
+      if (state.splitScreen && state.visualMode === "standard") {
+        ctx.save();
+        ctx.fillStyle = "#06080f";
+        ctx.fillRect(0, h * 0.56, w, h * 0.44);
+        ctx.fillStyle = accent;
+        ctx.fillRect(0, h * 0.56 - 2, w, 4);
+        for (let ring = 0; ring < 7; ring++) {
+          const rProg = ((t * 0.45 + ring / 7) % 1);
+          ctx.strokeStyle = ring % 2 === 0 ? accent : "#38bdf8";
+          ctx.globalAlpha = 1 - rProg;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(w / 2, h * 0.78, rProg * w * 0.48, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // WhatsApp / Instagram DM / iMessage Chat Story Bubble Mode
+      if (state.visualMode === "chat") {
+        const themes = {
+          whatsapp:  { bg: "#0b141a", hdr: "#202c33", status: "#25d366", statusTxt: "online",     lBox: "#2a3942", rBox: "#005c4b", lName: "#25d366", rName: "#53bdeb" },
+          instagram: { bg: "#000000", hdr: "#121212", status: "#a855f7", statusTxt: "Active now", lBox: "#262626", rBox: "#4f46e5", lName: "#f472b6", rName: "#c4b5fd" },
+          imessage:  { bg: "#0f172a", hdr: "#1e293b", status: "#38bdf8", statusTxt: "iMessage",   lBox: "#334155", rBox: "#0a84ff", lName: "#94a3b8", rName: "#bae6fd" }
+        };
+        const ct = themes[state.chatTheme] || themes.whatsapp;
+        ctx.save();
+        ctx.fillStyle = ct.bg;
+        ctx.fillRect(0, 0, w, h);
+        if (state.chatBgVid && state.chatBgVid.readyState >= 2) {
+          if ((state.playing || state.rendering) && state.chatBgVid.paused) state.chatBgVid.play().catch(() => {});
+          ctx.globalAlpha = 0.35;
+          ctx.drawImage(state.chatBgVid, 0, 0, w, h);
+          ctx.globalAlpha = 1;
+        } else if (state.chatBgImg) {
+          ctx.globalAlpha = 0.35;
+          ctx.drawImage(state.chatBgImg, 0, 0, w, h);
+          ctx.globalAlpha = 1;
+        }
+        ctx.fillStyle = ct.hdr;
+        ctx.fillRect(0, 0, w, h * 0.13);
+        ctx.fillStyle = "#e9edef";
+        ctx.font = `800 ${Math.round(w * 0.042)}px Inter, sans-serif`;
+        ctx.textAlign = "left";
+        ctx.fillText("💬 " + (state.chatLeft || "Chat Story"), w * 0.08, h * 0.075);
+        ctx.fillStyle = ct.status;
+        ctx.font = `600 ${Math.round(w * 0.026)}px Inter, sans-serif`;
+        const isTyping = state.chatPop && localT < 0.42;
+        ctx.fillText(isTyping ? "typing..." : ct.statusTxt, w * 0.08, h * 0.108);
+        const startI = Math.max(0, index - 3);
+        let by = h * 0.175;
+        for (let ci = startI; ci <= index; ci++) {
+          const msg = state.scenes[ci];
+          if (!msg) continue;
+          const isRight = msg.chatSide === "R";
+          const bw = w * 0.76;
+          const bx = isRight ? w * 0.18 : w * 0.06;
+          ctx.globalAlpha = (ci === index && isTyping) ? 0.65 : 1;
+          ctx.fillStyle = isRight ? ct.rBox : ct.lBox;
+          roundRectPath(ctx, bx, by, bw, h * 0.13, 18);
+          ctx.fill();
+          ctx.fillStyle = isRight ? ct.rName : ct.lName;
+          ctx.font = `800 ${Math.round(w * 0.025)}px Inter, sans-serif`;
+          ctx.fillText(isRight ? state.chatRight : state.chatLeft, bx + 16, by + 24);
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = `600 ${Math.round(w * 0.03)}px Inter, sans-serif`;
+          ctx.textAlign = "center";
+          const bubbleTxt = (ci === index && isTyping) ? "• • •" : msg.caption;
+          wrapText(ctx, bubbleTxt, bx + bw / 2, by + h * 0.078, bw - 28, Math.round(w * 0.036));
+          ctx.textAlign = "left";
+          ctx.globalAlpha = 1;
+          by += h * 0.155;
+        }
+        ctx.restore();
+      }
+
+      // Podcast Speaker Dual Avatar + Active Glow + Episode Badge + Outro
+      if (state.visualMode === "podcast") {
+        ctx.save();
+        if (state.podEp) {
+          ctx.fillStyle = "rgba(15,23,42,0.82)";
+          roundRectPath(ctx, w * 0.06, h * 0.11, 128, 32, 16);
+          ctx.fill();
+          ctx.fillStyle = "#38bdf8";
+          ctx.font = `800 ${Math.round(w * 0.025)}px Inter, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(state.podEp + " • LIVE", w * 0.06 + 64, h * 0.11 + 16);
+        }
+        const hasGuest = state.scenes.some(sc => sc.badge === "GUEST");
+        const isGuestActive = scene.badge === "GUEST";
+        const drawAv = (cx, cy, r, imgObj, emoji, label, active) => {
+          ctx.save();
+          if (active) {
+            ctx.shadowColor = accent;
+            ctx.shadowBlur = 20;
+          }
+          ctx.beginPath();
+          ctx.arc(cx, cy, r + (active ? 5 : 2), 0, Math.PI * 2);
+          ctx.fillStyle = active ? accent : "rgba(255,255,255,0.2)";
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.clip();
+          if (imgObj) {
+            ctx.drawImage(imgObj, cx - r, cy - r, r * 2, r * 2);
+          } else {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+            ctx.font = `900 ${Math.round(r * 0.85)}px Inter, sans-serif`;
+            ctx.fillStyle = active ? "#38bdf8" : "#64748b";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(emoji, cx, cy);
+          }
+          ctx.restore();
+          ctx.font = `800 ${Math.round(w * 0.026)}px Inter, sans-serif`;
+          ctx.fillStyle = active ? "#fde047" : "#94a3b8";
+          ctx.textAlign = "center";
+          ctx.fillText(label + (state.podVerified ? " ✔" : ""), cx, cy + r + 20);
+        };
+        const avR = Math.round(w * (hasGuest ? 0.088 : 0.105));
+        const avY = h * 0.24;
+        if (hasGuest) {
+          const hName = (document.getElementById("podSpeakerInput")?.value || "Host").slice(0, 16);
+          const gName = (document.getElementById("podGuestInput")?.value || "Guest").slice(0, 16);
+          drawAv(w * 0.34, avY, avR, state.podAvatarImg, "🎙️", hName, !isGuestActive);
+          drawAv(w * 0.66, avY, avR, state.podGuestAvatarImg, "🗣️", gName, isGuestActive);
+        } else {
+          const spkName = (scene.podSpeaker || scene.title || "PODCAST").slice(0, 22);
+          drawAv(w / 2, avY, avR, state.podAvatarImg, "🎙️", spkName, true);
+        }
+        if (index === state.scenes.length - 1 && state.podOutro) {
+          ctx.fillStyle = "rgba(245,158,11,0.92)";
+          roundRectPath(ctx, w * 0.18, h * 0.74, w * 0.64, 38, 19);
+          ctx.fill();
+          ctx.fillStyle = "#090b10";
+          ctx.font = `900 ${Math.round(w * 0.028)}px Inter, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(state.podOutro, w / 2, h * 0.74 + 19);
+        }
+        ctx.restore();
+      }
+
+      // Live Audio Waveform Equalizer (4 Styles: Bars, Circle, Mirror, Line)
+      if (state.waveform || state.visualMode === "podcast") {
+        ctx.save();
+        const ws = state.podWaveStyle || "bars";
+        if (ws === "circle") {
+          const cx = w / 2, cy = state.visualMode === "podcast" ? h * 0.24 : h * 0.78;
+          const baseR = state.visualMode === "podcast" ? Math.round(w * 0.125) : Math.round(w * 0.10);
+          const pts = 36;
+          for (let b = 0; b < pts; b++) {
+            const ang = (b / pts) * Math.PI * 2;
+            const amp = (state.playing || state.rendering) ? (0.3 + 0.7 * Math.abs(Math.sin(t * 10 + b * 0.5))) : 0.25;
+            const r2 = baseR + amp * w * 0.055;
+            ctx.strokeStyle = b % 2 === 0 ? accent : "#38bdf8";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang) * baseR, cy + Math.sin(ang) * baseR);
+            ctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2);
+            ctx.stroke();
+          }
+        } else if (ws === "line") {
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          const steps = 40;
+          for (let b = 0; b <= steps; b++) {
+            const px = w * 0.10 + (b / steps) * (w * 0.80);
+            const env = Math.sin((b / steps) * Math.PI);
+            const amp = (state.playing || state.rendering) ? Math.sin(t * 14 + b * 0.6) * h * 0.045 * env : Math.sin(b * 0.4) * h * 0.015;
+            const py = h * 0.85 + amp;
+            if (b === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        } else if (ws === "mirror") {
+          const bars = 28;
+          const bw = (w * 0.76) / bars;
+          const baseY = h * 0.85;
+          for (let b = 0; b < bars; b++) {
+            const dist = 1 - Math.abs(b - bars / 2) / (bars / 2);
+            const amp = (state.playing || state.rendering) ? (0.25 + 0.75 * Math.abs(Math.sin(t * 12 + b * 0.45))) * (0.4 + 0.6 * dist) : 0.2;
+            const bh = amp * h * 0.095;
+            ctx.fillStyle = b % 2 === 0 ? "#f59e0b" : "#ec4899";
+            roundRectPath(ctx, w * 0.12 + b * bw + 2, baseY - bh / 2, Math.max(3, bw - 4), bh, 4);
+            ctx.fill();
+          }
+        } else {
+          const bars = 26;
+          const bw = (w * 0.76) / bars;
+          const baseY = h * 0.85;
+          for (let b = 0; b < bars; b++) {
+            const amp = (state.playing || state.rendering)
+              ? (0.25 + 0.75 * Math.abs(Math.sin(t * 11 + b * 0.65) * Math.cos(t * 5 + b * 0.3)))
+              : (0.18 + 0.15 * Math.abs(Math.sin(b * 0.8)));
+            const bh = amp * h * 0.09;
+            ctx.fillStyle = b % 2 === 0 ? accent : "#38bdf8";
+            roundRectPath(ctx, w * 0.12 + b * bw + 2, baseY - bh / 2, Math.max(3, bw - 4), bh, 4);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Animated motion particles
+      ctx.save();
+      for (let p = 0; p < 14; p++) {
+        const px = ((Math.sin(t * 0.8 + p * 1.7) * 0.5 + 0.5) * w);
+        const py = ((t * 45 + p * 90) % (h + 40)) - 20;
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.18;
+        ctx.beginPath();
+        ctx.arc(px, py, 6 + (p % 4) * 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Top scene pill
+      ctx.save();
+      const pillW = Math.min(220, w * 0.36);
+      ctx.fillStyle = "rgba(0,0,0,0.55)";
+      roundRectPath(ctx, (w - pillW) / 2, h * 0.11, pillW, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.font = `800 ${Math.round(w * 0.032)}px Inter, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`${scene.badge} • 0${index + 1}`, w / 2, h * 0.11 + 19);
+      ctx.restore();
+
+      if (state.visualMode !== "chat") {
+      // Main Kinetic Headline
+      const pop = Math.min(1, prog * 5);
+      ctx.save();
+      ctx.translate(w / 2, h * 0.42);
+      ctx.scale(0.88 + 0.12 * pop, 0.88 + 0.12 * pop);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const fFam = state.fontFamily || "Inter";
+      const titleSize = Math.round(w * (state.ratio === "16:9" ? 0.055 : 0.075));
+      ctx.font = `900 ${titleSize}px '${fFam}', 'Noto Sans Devanagari', sans-serif`;
+      ctx.shadowColor = "rgba(0,0,0,0.7)";
+      ctx.shadowBlur = 18;
+      const capTheme = CAPTION_THEMES[state.captionStyle] || CAPTION_THEMES.karaoke;
+      ctx.fillStyle = capTheme.title;
+      wrapText(ctx, scene.title, 0, 0, w * 0.84, titleSize * 1.18);
+      ctx.restore();
+
+      // Word-by-word Animated Subtitle Box OR Hormozi Karaoke Highlight
+      ctx.save();
+      const subSize = Math.round(w * (state.ratio === "16:9" ? 0.029 : 0.038));
+      ctx.font = `800 ${subSize}px '${state.fontFamily || "Inter"}', 'Noto Sans Devanagari', sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const words = scene.caption.split(/\s+/).filter(Boolean);
+      const speakSpan = scene.voiceDurActual || (scene.duration * 0.88);
+      const wordProg = Math.min(1, localT / Math.max(0.25, speakSpan));
+      const activeIdx = Math.min(Math.max(0, words.length - 1), Math.floor(words.length * wordProg));
+      const subTheme = CAPTION_THEMES[state.captionStyle] || CAPTION_THEMES.karaoke;
+      const boxH = subSize * 4.8;
+      if (subTheme.box && !subTheme.box.endsWith(",0.0)")) {
+        ctx.fillStyle = subTheme.box;
+        roundRectPath(ctx, w * 0.07, h * 0.57, w * 0.86, boxH, 22);
+        ctx.fill();
+        if (subTheme.border) {
+          ctx.strokeStyle = subTheme.border;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+      }
+
+      if (subTheme.kPill && words.length > 0) {
+        const chunkStart = Math.floor(activeIdx / 5) * 5;
+        const chunk = words.slice(chunkStart, chunkStart + 5);
+        const relActive = activeIdx - chunkStart;
+        const gap = subSize * 0.35;
+        const widths = chunk.map(wd => ctx.measureText(wd).width);
+        const totalW = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, chunk.length - 1);
+        let curX = (w - Math.min(w * 0.82, totalW)) / 2;
+        const scaleFit = totalW > w * 0.82 ? (w * 0.82) / totalW : 1;
+        const cy = h * 0.57 + boxH / 2;
+        ctx.textAlign = "left";
+        chunk.forEach((wd, wi) => {
+          const ww = widths[wi] * scaleFit;
+          if (wi === relActive) {
+            ctx.fillStyle = subTheme.kPill;
+            roundRectPath(ctx, curX - 6, cy - subSize * 0.72, ww + 12, subSize * 1.44, 10);
+            ctx.fill();
+            ctx.fillStyle = subTheme.kActive;
+          } else {
+            ctx.fillStyle = wi < relActive ? subTheme.kPast : subTheme.text;
+          }
+          ctx.fillText(wd, curX, cy, ww);
+          curX += ww + gap * scaleFit;
+        });
+      } else {
+        const visibleCount = Math.max(1, Math.ceil(words.length * wordProg));
+        const shownText = words.slice(0, visibleCount).join(" ");
+        if (subTheme.hardShadow) {
+          ctx.shadowColor = "#000000";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetX = 4;
+          ctx.shadowOffsetY = 4;
+        } else if (subTheme.glitch) {
+          ctx.fillStyle = "#e879f9";
+          wrapText(ctx, shownText, w / 2 - 3, h * 0.57 + boxH / 2, w * 0.80, subSize * 1.26);
+          ctx.fillStyle = "#22d3ee";
+          wrapText(ctx, shownText, w / 2 + 3, h * 0.57 + boxH / 2, w * 0.80, subSize * 1.26);
+        }
+        if (subTheme.stroke) {
+          ctx.strokeStyle = subTheme.stroke;
+          ctx.lineWidth = 6;
+          ctx.lineJoin = "round";
+        }
+        ctx.fillStyle = subTheme.text;
+        wrapText(ctx, shownText, w / 2, h * 0.57 + boxH / 2, w * 0.80, subSize * 1.26);
+      }
+      if (state.dualSub) {
+        const sub2 = scene.subEn || scene.query || "";
+        if (sub2) {
+          ctx.font = `600 ${Math.round(subSize * 0.72)}px Inter, sans-serif`;
+          ctx.fillStyle = "#94a3b8";
+          ctx.textAlign = "center";
+          ctx.fillText(String(sub2).slice(0, 48), w / 2, h * 0.57 + boxH + subSize * 0.85);
+        }
+      }
+      ctx.restore();
+
+      }
+      // Pro Channel Logo & Subscribe Outro OR Free Subtle Tag
+      if (state.isPro && (state.channelName || state.channelLogoImg)) {
+        ctx.save();
+        if (state.channelLogoImg) {
+          const ls = Math.round(w * 0.085);
+          ctx.drawImage(state.channelLogoImg, w * 0.06, h * 0.05, ls, ls);
+        }
+        if (state.channelName) {
+          ctx.font = `800 ${Math.round(w * 0.028)}px Inter, sans-serif`;
+          ctx.fillStyle = "rgba(255,255,255,0.82)";
+          ctx.textAlign = "right";
+          ctx.fillText(state.channelName, w * 0.94, h * 0.92);
+        }
+        ctx.restore();
+      } else if (!state.isPro) {
+        ctx.save();
+        ctx.font = `700 ${Math.round(w * 0.022)}px Inter, sans-serif`;
+        ctx.fillStyle = "rgba(255,255,255,0.42)";
+        ctx.textAlign = "right";
+        ctx.fillText("Made with ShortsForge", w * 0.94, h * 0.95);
+        ctx.restore();
+      }
+
+      // Bottom Progress Bar
+      ctx.fillStyle = "rgba(255,255,255,0.2)";
+      ctx.fillRect(0, h - 8, w, 8);
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, h - 8, w * (t / Math.max(1, state.duration)), 8);
+
+      document.getElementById("timeReadout").textContent = `${t.toFixed(1)}s / ${state.duration.toFixed(1)}s`;
+    }
+
+    function playChatPopSound() {
+      if (!state.audioCtx) return;
+      try {
+        const now = state.audioCtx.currentTime;
+        const osc = state.audioCtx.createOscillator();
+        const g = state.audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(980, now + 0.06);
+        g.gain.setValueAtTime(0.16, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(g);
+        g.connect(state.audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } catch (_e) {}
+    }
+
+    function setMusicDuck(ducked) {
+      if (!state.musicGain || !state.audioCtx) return;
+      const target = (state.autoDuck && ducked) ? state.musicVol * 0.32 : state.musicVol;
+      state.musicGain.gain.setTargetAtTime(target, state.audioCtx.currentTime, 0.08);
+    }
+
+    const BEAT_LIBRARY = (() => {
+      const specs = [
+        ["Reels & Upbeat", [
+          ["upbeat", "Upbeat Reels", 380, "triangle", [261.6,329.6,392.0,523.2]],
+          ["upbeat_02", "Viral Pop Pulse", 340, "triangle", [293.7,370.0,440.0,587.3]],
+          ["upbeat_03", "Summer Bounce", 360, "sine", [329.6,415.3,493.9,659.3]],
+          ["upbeat_04", "Fast Hook Beat", 300, "triangle", [246.9,329.6,392.0,493.9]],
+          ["upbeat_05", "Electro Club", 320, "sawtooth", [220.0,261.6,329.6,440.0]],
+          ["upbeat_06", "Neon Synthwave", 370, "sawtooth", [196.0,246.9,293.7,392.0]],
+          ["upbeat_07", "Hypercut Reels", 280, "triangle", [349.2,440.0,523.3,698.5]],
+          ["upbeat_08", "Happy Ukulele Feel", 400, "sine", [261.6,329.6,392.0,440.0]],
+          ["upbeat_09", "Dance Floor Groove", 330, "triangle", [233.1,293.7,349.2,466.2]],
+          ["upbeat_10", "Party Energy", 310, "sawtooth", [261.6,311.1,392.0,523.3]]
+        ]],
+        ["Shayari & Lo-Fi", [
+          ["lofi", "Chill Lo-Fi", 540, "sine", [220.0,261.6,293.6,329.6]],
+          ["lofi_02", "Midnight Rain Lo-Fi", 580, "sine", [196.0,233.1,261.6,311.1]],
+          ["lofi_03", "Sad Shayari Piano", 620, "triangle", [174.6,207.7,261.6,311.1]],
+          ["lofi_04", "Heartbreak Acoustic", 560, "sine", [164.8,196.0,246.9,293.7]],
+          ["lofi_05", "Late Night Coffee", 520, "sine", [220.0,246.9,293.7,349.2]],
+          ["lofi_06", "Moonlit Guitar", 600, "triangle", [196.0,246.9,293.7,370.0]],
+          ["lofi_07", "Soft Memories", 590, "sine", [207.7,261.6,311.1,392.0]],
+          ["lofi_08", "Nostalgic Tape", 550, "triangle", [185.0,220.0,277.2,329.6]],
+          ["lofi_09", "Soulful Flute Feel", 640, "sine", [293.7,329.6,392.0,440.0]],
+          ["lofi_10", "Calm Sunset Pad", 610, "sine", [174.6,220.0,261.6,329.6]]
+        ]],
+        ["Cinematic & Mystery", [
+          ["cinematic", "Cinematic Bass", 460, "sawtooth", [110.0,110.0,146.8,130.8]],
+          ["cine_02", "Dark Mystery Pulse", 480, "sawtooth", [98.0,116.5,130.8,146.8]],
+          ["cine_03", "Horror Suspense", 520, "sawtooth", [92.5,98.0,110.0,98.0]],
+          ["cine_04", "Epic Trailer Hit", 420, "sawtooth", [130.8,155.6,196.0,130.8]],
+          ["cine_05", "Space Cosmos Pad", 650, "sine", [146.8,174.6,220.0,261.6]],
+          ["cine_06", "Crime Thriller Tick", 350, "triangle", [123.5,146.8,164.8,123.5]],
+          ["cine_07", "Ancient Temple Echo", 540, "triangle", [130.8,164.8,196.0,220.0]],
+          ["cine_08", "Time Travel Synth", 410, "sawtooth", [164.8,196.0,246.9,329.6]],
+          ["cine_09", "Deep Ocean Ambience", 680, "sine", [110.0,130.8,164.8,196.0]],
+          ["cine_10", "Dramatic Reveal", 440, "sawtooth", [146.8,174.6,220.0,146.8]]
+        ]],
+        ["Motivation & Hustle", [
+          ["hustle_01", "Hustle Trap Beat", 340, "triangle", [146.8,174.6,220.0,293.7]],
+          ["hustle_02", "Gym Phonk Drive", 290, "sawtooth", [110.0,130.8,164.8,110.0]],
+          ["hustle_03", "Sigma Mindset Bass", 360, "sawtooth", [98.0,130.8,146.8,196.0]],
+          ["hustle_04", "Morning Grind", 350, "triangle", [220.0,261.6,329.6,392.0]],
+          ["hustle_05", "Victory March", 400, "triangle", [196.0,246.9,293.7,392.0]],
+          ["hustle_06", "Fast Focus Ticker", 270, "sine", [261.6,329.6,392.0,440.0]],
+          ["hustle_07", "Alpha Energy", 320, "sawtooth", [130.8,164.8,196.0,261.6]],
+          ["hustle_08", "Hustler 808", 355, "triangle", [116.5,146.8,174.6,233.1]],
+          ["hustle_09", "Champion Anthem", 390, "triangle", [246.9,293.7,370.0,493.9]],
+          ["hustle_10", "Hustle Guitar Pulse", 375, "triangle", [164.8,220.0,261.6,329.6]]
+        ]],
+        ["Podcast & Tech", [
+          ["tech_01", "Tech Minimalist", 420, "sine", [261.6,293.7,329.6,392.0]],
+          ["tech_02", "Podcast Warm Bed", 560, "sine", [196.0,246.9,293.7,329.6]],
+          ["tech_03", "Corporate Clean", 450, "triangle", [220.0,277.2,329.6,440.0]],
+          ["tech_04", "Startup Pitch", 410, "triangle", [246.9,293.7,370.0,440.0]],
+          ["tech_05", "AI Future Pulse", 360, "sine", [293.7,349.2,440.0,523.3]],
+          ["tech_06", "Newsroom Ticker", 310, "triangle", [261.6,329.6,392.0,329.6]],
+          ["tech_07", "Explainer Soft Bed", 500, "sine", [220.0,261.6,329.6,293.7]],
+          ["tech_08", "Luxury Brand Groove", 470, "sine", [174.6,220.0,261.6,349.2]]
+        ]],
+        ["Desi & Spiritual", [
+          ["desi_01", "Desi Lo-Fi Fusion", 510, "triangle", [220.0,246.9,293.7,370.0]],
+          ["desi_02", "Peaceful Meditation", 690, "sine", [261.6,293.7,329.6,392.0]],
+          ["desi_03", "Gita Flute Ambience", 630, "sine", [293.7,349.2,392.0,440.0]],
+          ["desi_04", "Sufi Night Drone", 580, "triangle", [196.0,220.0,261.6,293.7]],
+          ["desi_05", "Temple Bell Calm", 660, "sine", [329.6,392.0,440.0,523.3]],
+          ["desi_06", "Morning Yoga Flow", 590, "sine", [246.9,293.7,329.6,392.0]]
+        ]]
+      ];
+      return specs;
+    })();
+
+    const CAPTION_THEMES = {
+      karaoke:      { label: "🔥 Hormozi Gold Karaoke", kPill: "#f59e0b", kActive: "#090b10", kPast: "#fde047", title: "#fde047", box: "rgba(0,0,0,0.68)", text: "#f8fafc", border: null },
+      karaoke_red:  { label: "🔴 Red Alert Karaoke",    kPill: "#ef4444", kActive: "#ffffff", kPast: "#fca5a5", title: "#f87171", box: "rgba(0,0,0,0.72)", text: "#f8fafc", border: "#ef4444" },
+      karaoke_green:{ label: "💚 Matrix Green Karaoke", kPill: "#22c55e", kActive: "#052e16", kPast: "#86efac", title: "#4ade80", box: "rgba(5,20,10,0.78)", text: "#ecfdf5", border: "#22c55e" },
+      karaoke_pink: { label: "💖 Barbie Pink Karaoke",  kPill: "#ec4899", kActive: "#ffffff", kPast: "#f9a8d4", title: "#f472b6", box: "rgba(24,5,18,0.75)", text: "#fdf2f8", border: "#ec4899" },
+      karaoke_sky:  { label: "⚡ Electric Blue Karaoke",kPill: "#38bdf8", kActive: "#082f49", kPast: "#bae6fd", title: "#38bdf8", box: "rgba(4,16,32,0.76)", text: "#f0f9ff", border: "#38bdf8" },
+      viral:        { label: "✨ Viral Gold Pop",       title: "#fde047", box: "rgba(0,0,0,0.68)", text: "#f8fafc", border: null },
+      neon:         { label: "🌐 Neon Cyber Glow",      title: "#38bdf8", box: "rgba(5,12,28,0.78)", text: "#e0f2fe", border: "#38bdf8" },
+      clean:        { label: "🤍 Clean Minimal",        title: "#ffffff", box: "rgba(0,0,0,0.52)", text: "#ffffff", border: null },
+      fire:         { label: "🔥 Fire Blaze",           title: "#fb923c", box: "rgba(35,8,4,0.76)", text: "#ffedd5", border: "#f97316" },
+      royal:        { label: "👑 Royal Violet",         title: "#e9d5ff", box: "rgba(35,10,60,0.78)", text: "#faf5ff", border: "#a855f7" },
+      sunset:       { label: "🌅 Sunset Coral",         title: "#fda4af", box: "rgba(45,12,20,0.74)", text: "#fff1f2", border: "#fb7185" },
+      emerald:      { label: "🌿 Emerald Fresh",        title: "#34d399", box: "rgba(4,32,24,0.78)", text: "#ecfdf5", border: "#10b981" },
+      gold_box:     { label: "🏆 Solid Gold Banner",    title: "#fde047", box: "rgba(250,204,21,0.94)", text: "#090b10", border: null },
+      white_box:    { label: "⬜ Crisp White Card",     title: "#ffffff", box: "rgba(255,255,255,0.94)", text: "#0f172a", border: null },
+      shadow_3d:    { label: "🧊 3D Hard Shadow",       title: "#fde047", box: "rgba(0,0,0,0.0)", text: "#ffffff", border: null, hardShadow: true },
+      outline:      { label: "✏️ Bold Stroke Outline",  title: "#fde047", box: "rgba(0,0,0,0.0)", text: "#fde047", border: null, stroke: "#090b10" },
+      typewriter:   { label: "⌨️ Typewriter Retro",     title: "#4ade80", box: "rgba(10,18,12,0.86)", text: "#86efac", border: "#22c55e" },
+      podcast:      { label: "🎙️ Podcast Slate",        title: "#7dd3fc", box: "rgba(15,23,42,0.84)", text: "#f1f5f9", border: "#475569" },
+      shayari_rose: { label: "🌹 Shayari Rose Velvet",  title: "#fbcfe8", box: "rgba(48,10,28,0.80)", text: "#fce7f3", border: "#db2777" },
+      midnight:     { label: "🌙 Midnight Indigo",      title: "#c7d2fe", box: "rgba(15,23,56,0.82)", text: "#e0e7ff", border: "#6366f1" },
+      lemon:        { label: "🍋 Lemon Punch",          title: "#fef08a", box: "rgba(254,240,138,0.95)", text: "#090b10", border: null },
+      comic:        { label: "💥 Comic Pop",            title: "#facc15", box: "rgba(185,28,28,0.88)", text: "#fef08a", border: "#fde047" },
+      luxury:       { label: "🥂 Champagne Luxury",     title: "#fde68a", box: "rgba(18,14,10,0.84)", text: "#fef3c7", border: "#d97706" },
+      glitch:       { label: "👾 Cyber Glitch Dual",    title: "#22d3ee", box: "rgba(12,8,24,0.80)", text: "#f8fafc", border: "#e879f9", glitch: true }
+    };
+
+    function populateCaptionStyles() {
+      const sel = document.getElementById("captionStyleSelect");
+      if (!sel) return;
+      sel.innerHTML = Object.entries(CAPTION_THEMES).map(([k, v]) =>
+        `<option value="${k}"${k === state.captionStyle ? " selected" : ""}>${v.label}</option>`
+      ).join("");
+    }
+
+    function populateBeatSelector() {
+      const sel = document.getElementById("musicSelect");
+      if (!sel) return;
+      let html = "";
+      BEAT_LIBRARY.forEach(([group, items]) => {
+        html += `<optgroup label="${group}">`;
+        items.forEach(([id, label]) => {
+          html += `<option value="${id}"${id === "upbeat" ? " selected" : ""}>${label}</option>`;
+        });
+        html += `</optgroup>`;
+      });
+      html += `<optgroup label="Custom / Mute"><option value="custom">My Uploaded MP3</option><option value="none">No Music</option></optgroup>`;
+      sel.innerHTML = html;
+    }
+
+    function startSynthBeat(destNode) {
+      if (state.music === "none") return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!state.audioCtx) state.audioCtx = new AudioCtx();
+      if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+      const ctxA = state.audioCtx;
+      const master = ctxA.createGain();
+      master.gain.value = state.musicVol;
+      master.connect(ctxA.destination);
+      if (destNode) master.connect(destNode);
+      state.musicGain = master;
+
+      if (state.music === "custom" && state.customMusicBuf) {
+        const mSrc = ctxA.createBufferSource();
+        mSrc.buffer = state.customMusicBuf;
+        mSrc.loop = true;
+        mSrc.connect(master);
+        mSrc.start(0);
+        state.activeVoiceNodes.push(mSrc);
+        return;
+      }
+
+      let found = null;
+      for (const [, items] of BEAT_LIBRARY) {
+        found = items.find(it => it[0] === state.music);
+        if (found) break;
+      }
+      const bpmMs = found ? found[2] : 380;
+      const wave = found ? found[3] : "triangle";
+      const notes = found ? found[4] : [261.6, 329.6, 392.0, 523.2];
+
+      let step = 0;
+      clearInterval(state.musicInterval);
+      state.musicInterval = setInterval(() => {
+        if (!state.playing && !state.rendering) return;
+        const now = ctxA.currentTime;
+        const osc = ctxA.createOscillator();
+        const g = ctxA.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        g.gain.setValueAtTime(0.24, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.45, bpmMs / 1100));
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now);
+        osc.stop(now + Math.min(0.48, bpmMs / 1000));
+        if (step % 2 === 0) {
+          const bass = ctxA.createOscillator();
+          const bg = ctxA.createGain();
+          bass.type = "sine";
+          bass.frequency.setValueAtTime(notes[0] * 0.5, now);
+          bg.gain.setValueAtTime(0.18, now);
+          bg.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          bass.connect(bg);
+          bg.connect(master);
+          bass.start(now);
+          bass.stop(now + 0.24);
+        }
+        step++;
+      }, bpmMs);
+    }
+
+    state.activeVoiceNodes = [];
+    function stopAudio() {
+      clearInterval(state.musicInterval);
+      state.deviceVoiceActive = false;
+      state.lastSpokenScene = -1;
+      if (state.activeVoiceNodes && state.activeVoiceNodes.length) {
+        state.activeVoiceNodes.forEach(n => { try { n.stop(); } catch (_e) {} });
+        state.activeVoiceNodes = [];
+      }
+      state.scenes.forEach(sc => {
+        if (sc.mediaVid && !sc.mediaVid.paused) sc.mediaVid.pause();
+      });
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+
+    function speakDeviceFallback(text, rate, voiceName) {
+      if (!window.speechSynthesis || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices() || [];
+      const hasHindi = /[\u0900-\u097F]/.test(text);
+      const vName = voiceName || (document.getElementById("voiceSelect")?.value) || "Aditi";
+      const isMale = VOICE_GENDER_MAP[vName] === "M";
+      const preferred = voices.find(v => hasHindi ? /hi-IN/i.test(v.lang) : (/en-IN|en-GB|en-US/i.test(v.lang) && /natural|google|samantha|daniel|neural/i.test(v.name)))
+        || voices.find(v => hasHindi ? /hi/i.test(v.lang) : /en/i.test(v.lang));
+      if (preferred) u.voice = preferred;
+      const poetic = (document.getElementById("voiceSpeedSelect")?.value === "shayari") || state.scenes.some(sc => sc.isShayari);
+      u.rate = poetic ? 0.86 : (rate || 1.0);
+      u.pitch = isMale ? (poetic ? 0.72 : 0.78) : (poetic ? 0.96 : 1.04);
+      window.speechSynthesis.speak(u);
+    }
+
+    const VOICE_LIBRARY = [
+      ["Female Voices (Natural)", [
+        ["Aditi",    "👩 Aditi — Natural Indian Female",   "XB0fDUnXU5powFXDhCwa", "Aditi",    0,    "F"],
+        ["Raveena",  "👩 Raveena — Warm Indian Female",    "cgSgspJ2msm6clMCkdW9", "Raveena",  -40,  "F"],
+        ["Kajal",    "🌹 Kajal — Soft Shayari Female",     "pFZP5JQG7iQjIQuC4Bku", "Aditi",    60,   "F"],
+        ["Joanna",   "🎙️ Joanna — Clear Studio Female",    "EXAVITQu4vr4xnSDxMaL", "Joanna",   20,   "F"],
+        ["Salli",    "✨ Salli — Youthful Reels Female",   "FGY2WhTYpPnrIDTdsKH5", "Salli",    110,  "F"],
+        ["Kimberly", "📺 Kimberly — News Anchor Female",   "21m00Tcm4TlvDq8ikWAM", "Kimberly", -20,  "F"],
+        ["Amy",      "🇬🇧 Amy — Calm British Female",      "XrExE9yKIg1WjnnlVkGX", "Amy",      40,   "F"],
+        ["Emma",     "📖 Emma — Storyteller Female",       "ThT5KcBeYPX3keUQqHPh", "Emma",     80,   "F"],
+        ["Kendra",   "🔥 Kendra — Confident Promo Female", "AZnzlk1XvdvUeBnXmlld", "Kendra",   -60,  "F"]
+      ]],
+      ["Male Voices (Natural)", [
+        ["Brian",    "👨 Brian — Natural Studio Male",     "JBFqnCBsd6RMkjVDRZzb", "Brian",    -210, "M"],
+        ["Matthew",  "🎬 Matthew — Deep Narrator Male",    "onwK4e9ZLuTAKqWW03F9", "Matthew",  -270, "M"],
+        ["Kabir",    "🌹 Kabir — Deep Shayari Male",       "N2lVS1w4EtoT3dr4eOWO", "Brian",    -240, "M"],
+        ["Aarav",    "🇮🇳 Aarav — Hindi Youth Male",       "IKne3meq5aSn9XLyUdCD", "Matthew",  -160, "M"],
+        ["Joey",     "⚡ Joey — Energetic Reels Male",     "TX3LPaxmHKxFdv7VOQHJ", "Joey",     -140, "M"],
+        ["Justin",   "😊 Justin — Friendly Creator Male",  "iP95p4xoKVk53GoZ742B", "Justin",   -120, "M"],
+        ["Russell",  "💪 Russell — Bold Motivation Male",  "pNInz6obpgDQGcFmaJgB", "Russell",  -250, "M"],
+        ["Geraint",  "🎙️ Geraint — Podcast Host Male",     "nPczCjzI2devNBz1zQrb", "Geraint",  -190, "M"],
+        ["Hans",     "🌌 Hans — Cinematic Trailer Male",   "VR6AewLTigWG4xSOukaG", "Matthew",  -310, "M"]
+      ]]
+    ];
+    const VOICE_DETUNE_MAP = Object.fromEntries(
+      VOICE_LIBRARY.flatMap(([, items]) => items.map(([id, , , , det]) => [id, det]))
+    );
+    const VOICE_GENDER_MAP = Object.fromEntries(
+      VOICE_LIBRARY.flatMap(([, items]) => items.map(([id, , , , , g]) => [id, g]))
+    );
+
+    const ELEVEN_VOICE_MAP = Object.fromEntries(
+      VOICE_LIBRARY.flatMap(([, items]) => items.map(([id, , elId]) => [id, elId]))
+    );
+    const SE_VOICE_MAP = Object.fromEntries(
+      VOICE_LIBRARY.flatMap(([, items]) => items.map(([id, , , seId]) => [id, seId]))
+    );
+
+    function populateVoiceSelector() {
+      const sel = document.getElementById("voiceSelect");
+      if (!sel) return;
+      let html = "";
+      VOICE_LIBRARY.forEach(([group, items]) => {
+        html += `<optgroup label="${group}">`;
+        items.forEach(([id, label]) => {
+          html += `<option value="${id}"${id === "Aditi" ? " selected" : ""}>${label}</option>`;
+        });
+        html += `</optgroup>`;
+      });
+      html += `<optgroup label="Other"><option value="device">📱 Device Natural Voice</option><option value="none">🔇 Mute Voiceover</option></optgroup>`;
+      sel.innerHTML = html;
+      const cl = document.getElementById("chatLeftVoice");
+      const cr = document.getElementById("chatRightVoice");
+      const opts = VOICE_LIBRARY.flatMap(([, items]) => items.map(([id, label]) => `<option value="${id}">${label}</option>`)).join("");
+      if (cl) { cl.innerHTML = opts; cl.value = "Aditi"; }
+      if (cr) { cr.innerHTML = opts; cr.value = "Kabir"; }
+      const ph = document.getElementById("podHostVoice");
+      const pg = document.getElementById("podGuestVoice");
+      if (ph) { ph.innerHTML = opts; ph.value = "Brian"; }
+      if (pg) { pg.innerHTML = opts; pg.value = "Aditi"; }
+    }
+
+    function ensureAudioCtx() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!state.audioCtx) state.audioCtx = new AudioCtx();
+      if (state.audioCtx.state === "suspended") state.audioCtx.resume().catch(() => {});
+      return state.audioCtx;
+    }
+
+    function setVoiceStatus(msg, isErr) {
+      const el = document.getElementById("voiceStatusLine");
+      if (el) {
+        el.textContent = msg;
+        el.className = "mt-2 text-[11px] font-semibold " + (isErr ? "text-amber-400" : "text-emerald-400");
+      }
+    }
+
+    async function fetchNaturalVoiceBuffer(text, voiceName) {
+      ensureAudioCtx();
+      if (state.micVoiceBuf) {
+        setVoiceStatus("🎙️ Using your recorded mic voiceover", false);
+        return state.micVoiceBuf;
+      }
+      const poetic = (document.getElementById("voiceSpeedSelect")?.value === "shayari") || state.scenes.some(sc => sc.isShayari);
+      const cleanTxt = formatPoeticSpeech(text, poetic).slice(0, 500);
+      const elKey = getStoredKey("sf_elevenlabs");
+      const cacheKey = `${elKey ? "el" : "se"}|${poetic ? "poet" : "std"}|${voiceName}|${cleanTxt}`;
+      state.voiceCache = state.voiceCache || {};
+      if (state.voiceCache[cacheKey]) return state.voiceCache[cacheKey];
+      if (elKey) {
+        try {
+          const cleanKey = elKey.trim();
+          let vid = ELEVEN_VOICE_MAP[voiceName] || "JBFqnCBsd6RMkjVDRZzb";
+          const callEl = async (voiceId) => fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "xi-api-key": cleanKey },
+            body: JSON.stringify({
+              text: cleanTxt,
+              model_id: poetic ? "eleven_multilingual_v2" : "eleven_flash_v2_5",
+              voice_settings: poetic ? { stability: 0.32, similarity_boost: 0.80, style: 0.72 } : { stability: 0.5, similarity_boost: 0.75 }
+            })
+          });
+          let elRes = await callEl(vid);
+          if (elRes.status === 402 || elRes.status === 404 || elRes.status === 400) {
+            const vListRes = await fetch("https://api.elevenlabs.io/v1/voices", { headers: { "xi-api-key": cleanKey } });
+            if (vListRes.ok) {
+              const vJson = await vListRes.json();
+              const freeVoice = (vJson.voices || []).find(v => v.category === "premade" || v.category === "cloned" || v.category === "generated") || (vJson.voices || [])[0];
+              if (freeVoice && freeVoice.voice_id) elRes = await callEl(freeVoice.voice_id);
+            }
+            if (!elRes.ok) elRes = await callEl("JBFqnCBsd6RMkjVDRZzb");
+          }
+          if (elRes.ok) {
+            const blob = await elRes.blob();
+            const arr = await blob.arrayBuffer();
+            const buf = await state.audioCtx.decodeAudioData(arr);
+            state.voiceCache[cacheKey] = buf;
+            state.cachedVoiceUrl = URL.createObjectURL(blob);
+            setVoiceStatus("🎙️ ElevenLabs Human AI Voice Ready!", false);
+            return buf;
+          } else {
+            let detail = "";
+            try { const ej = await elRes.json(); detail = ej?.detail?.message || ej?.detail?.status || ""; } catch (_x) {}
+            setVoiceStatus(`⚠️ ElevenLabs (${elRes.status}): ${detail ? detail.slice(0, 60) : "Key error"} — trying backup`, true);
+          }
+        } catch (_elErr) {
+          setVoiceStatus("⚠️ ElevenLabs unreachable — trying backup AI voice", true);
+        }
+      }
+      const mappedSe = SE_VOICE_MAP[voiceName] || voiceName;
+      const hasDevanagari = /[\u0900-\u097F]/.test(cleanTxt);
+      const seVoice = (hasDevanagari && !["Aditi", "Raveena"].includes(mappedSe)) ? "Aditi" : mappedSe;
+      const url = `https://api.streamelements.com/kappa/v2/speech?voice=${encodeURIComponent(seVoice)}&text=${encodeURIComponent(cleanTxt)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("TTS failed");
+      const blob = await res.blob();
+      const arr = await blob.arrayBuffer();
+      const buf = await state.audioCtx.decodeAudioData(arr);
+      state.voiceCache[cacheKey] = buf;
+      state.cachedVoiceUrl = URL.createObjectURL(blob);
+      setVoiceStatus("🎙️ Backup AI Voice Ready (" + seVoice + ")", false);
+      return buf;
+    }
+
+    function connectWarmVoiceChain(src, destNode, connectSpeakers) {
+      const warmth = state.audioCtx.createBiquadFilter();
+      warmth.type = "lowshelf";
+      warmth.frequency.value = 240;
+      warmth.gain.value = 3.5;
+      const smooth = state.audioCtx.createBiquadFilter();
+      smooth.type = "highshelf";
+      smooth.frequency.value = 4800;
+      smooth.gain.value = -2.0;
+      const vg = state.audioCtx.createGain();
+      vg.gain.value = 1.18;
+      src.connect(warmth);
+      warmth.connect(smooth);
+      smooth.connect(vg);
+      if (connectSpeakers) vg.connect(state.audioCtx.destination);
+      if (destNode) vg.connect(destNode);
+    }
+
+    async function startVoiceoverTrack(destNode, connectSpeakers, startAtSec = 0) {
+      const voiceSel = (document.getElementById("voiceSelect")?.value) || "Aditi";
+      const speed = getEffectiveVoiceSpeed();
+      state.deviceVoiceActive = false;
+      state.lastSpokenScene = -1;
+      if (voiceSel === "none") return;
+      if (state.micVoiceBuf) {
+        const src = state.audioCtx.createBufferSource();
+        src.buffer = state.micVoiceBuf;
+        src.playbackRate.value = speed;
+        connectWarmVoiceChain(src, destNode, connectSpeakers);
+        src.start(0, Math.min(startAtSec * speed, Math.max(0, state.micVoiceBuf.duration - 0.05)));
+        state.activeVoiceNodes.push(src);
+        return;
+      }
+      if (voiceSel === "device") {
+        if (connectSpeakers) state.deviceVoiceActive = true;
+        return;
+      }
+      try {
+        const sceneBuffers = [];
+        for (let b = 0; b < state.scenes.length; b += 3) {
+          if (!state.playing && !state.rendering) return;
+          setVoiceStatus(`🎙️ Preparing voiceover (${Math.min(state.scenes.length, b + 3)}/${state.scenes.length} scenes)...`, false);
+          const batch = await Promise.all(
+            state.scenes.slice(b, b + 3).map(sc => {
+              const vForSc = sc.chatVoice || voiceSel;
+              const txtForSc = state.visualMode === "chat" ? sc.caption : (sc.title + ". " + sc.caption);
+              return fetchNaturalVoiceBuffer(txtForSc, vForSc);
+            })
+          );
+          sceneBuffers.push(...batch);
+        }
+        if (!state.playing && !state.rendering) return;
+
+        // Adjust each scene's duration & playback rate so voice never bleeds into the next scene
+        let totalSpoken = 0;
+        const rawDurs = sceneBuffers.map(buf => buf.duration / speed);
+        rawDurs.forEach((rawDur, idx) => {
+          state.scenes[idx].duration = Math.max(2.2, Number((rawDur + 0.35).toFixed(2)));
+          state.scenes[idx].voiceRate = speed;
+          state.scenes[idx].voiceDurActual = rawDur;
+          totalSpoken += state.scenes[idx].duration;
+        });
+        if (totalSpoken > MAX_DURATION) {
+          const ratio = MAX_DURATION / totalSpoken;
+          totalSpoken = 0;
+          state.scenes.forEach((sc, idx) => {
+            sc.duration = Number((sc.duration * ratio).toFixed(2));
+            sc.voiceRate = Math.min(1.35, Number((speed / ratio).toFixed(3)));
+            sc.voiceDurActual = sceneBuffers[idx].duration / sc.voiceRate;
+            totalSpoken += sc.duration;
+          });
+        }
+        state.duration = Number(totalSpoken.toFixed(1));
+        document.getElementById("seekSlider").max = state.duration;
+        document.getElementById("totalDurBadge").textContent = `${state.duration}s / 60s Max`;
+        renderScenesEditor();
+
+        const baseAudioTime = state.audioCtx.currentTime + 0.04;
+        let acc = 0;
+        sceneBuffers.forEach((buf, idx) => {
+          const sc = state.scenes[idx];
+          const scStart = acc;
+          const scEnd = acc + sc.duration;
+          acc = scEnd;
+          if (scEnd <= startAtSec) return;
+          const src = state.audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.playbackRate.value = sc.voiceRate || speed;
+          const vForSc = sc.chatVoice || voiceSel;
+          if (!getStoredKey("sf_elevenlabs") && src.detune) {
+            src.detune.value = VOICE_DETUNE_MAP[vForSc] || 0;
+          }
+          connectWarmVoiceChain(src, destNode, connectSpeakers);
+          if (startAtSec > scStart) {
+            const bufOffset = (startAtSec - scStart) * (sc.voiceRate || speed);
+            if (bufOffset < buf.duration - 0.05) {
+              src.start(baseAudioTime, bufOffset);
+              state.activeVoiceNodes.push(src);
+            }
+          } else {
+            src.start(baseAudioTime + (scStart - startAtSec));
+            state.activeVoiceNodes.push(src);
+          }
+        });
+        setMusicDuck(true);
+        setVoiceStatus(`🎙️ 100% Synced Voice + Clips (${state.duration}s)`, false);
+      } catch (_e) {
+        if (connectSpeakers) {
+          state.deviceVoiceActive = true;
+          setVoiceStatus("🔊 Using synced device voiceover", false);
+        }
+      }
+    }
+
+    async function togglePlay() {
+      state.playing = !state.playing;
+      const btn = document.getElementById("btnPlayPause");
+      if (state.playing) {
+        ensureAudioCtx();
+        if (state.currentTime >= state.duration) state.currentTime = 0;
+        btn.textContent = "⏳ Syncing Voice...";
+        await startVoiceoverTrack(null, true, state.currentTime);
+        if (!state.playing) return;
+        state.lastRenderedScene = -1;
+        state.lastSpokenScene = -1;
+        btn.textContent = "⏸️ Pause";
+        startSynthBeat(null);
+        state.lastTick = performance.now();
+        const loop = (now) => {
+          if (!state.playing) return;
+          const dt = (now - state.lastTick) / 1000;
+          state.lastTick = now;
+          state.currentTime += dt;
+          if (state.currentTime >= state.duration) {
+            state.currentTime = state.duration;
+            state.playing = false;
+            btn.textContent = "▶️ Play Preview";
+            stopAudio();
+          }
+          document.getElementById("seekSlider").value = state.currentTime;
+          renderFrame(state.currentTime);
+          if (state.playing) state.rafId = requestAnimationFrame(loop);
+        };
+        state.rafId = requestAnimationFrame(loop);
+      } else {
+        btn.textContent = "▶️ Play Preview";
+        cancelAnimationFrame(state.rafId);
+        stopAudio();
+      }
+    }
+
+    function pickSupportedMime() {
+      const candidates = [
+        "video/webm;codecs=vp8,opus",
+        "video/webm;codecs=vp9,opus",
+        "video/webm",
+        "video/mp4"
+      ];
+      if (typeof MediaRecorder === "undefined") return "";
+      for (const m of candidates) {
+        try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (_e) {}
+      }
+      return "";
+    }
+
+    const STUDIO_CONFIG_URL = "https://vaultchatpro-default-rtdb.asia-southeast1.firebasedatabase.app/shortsforge_config.json";
+    let remoteConfig = {
+      freeSignup: 5,
+      appBonus: 10,
+      monthlyPrice: 79,
+      planDays: 30,
+      vaultChatWeb: "https://shab98446-tech.github.io/Vaultchat-v2/",
+      vaultChatApk: "https://github.com/shab98446-tech/Vaultchat-v2/releases/latest/download/VaultChat.Pro.apk",
+      proCodes: ["PRO2026", "SHORTSPRO"],
+      notice: "",
+      maintenance: false
+    };
+
+    function applyRemoteAdminConfig(cfg) {
+      if (!cfg || typeof cfg !== "object") return;
+      remoteConfig = {
+        ...remoteConfig,
+        ...cfg,
+        monthlyPrice: Math.max(1, Number(cfg.monthlyPrice ?? remoteConfig.monthlyPrice) || 79),
+        planDays: Math.max(1, Number(cfg.planDays ?? remoteConfig.planDays) || 30),
+        freeSignup: Math.max(0, Number(cfg.freeSignup ?? remoteConfig.freeSignup) || 5),
+        appBonus: Math.max(0, Number(cfg.appBonus ?? remoteConfig.appBonus) || 10),
+        proCodes: Array.isArray(cfg.proCodes) && cfg.proCodes.length ? cfg.proCodes.map(c => String(c).toUpperCase()) : remoteConfig.proCodes
+      };
+      if (cfg.keys) {
+        if (cfg.keys.openrouter) setStoredKey("sf_openrouter", cfg.keys.openrouter);
+        if (cfg.keys.elevenlabs) setStoredKey("sf_elevenlabs", cfg.keys.elevenlabs);
+        if (cfg.keys.pixabay) setStoredKey("sf_pixabay", cfg.keys.pixabay);
+        if (cfg.keys.workerUrl) setStoredKey("sf_worker_url", cfg.keys.workerUrl);
+        if (cfg.keys.emailHook) setStoredKey("sf_email_hook", cfg.keys.emailHook);
+      }
+      const banner = document.getElementById("adminNoticeBanner");
+      if (banner) {
+        if (remoteConfig.maintenance) {
+          banner.textContent = "🛠️ Maintenance Mode: Exports are temporarily paused by Admin.";
+          banner.classList.remove("hidden");
+        } else if (remoteConfig.notice) {
+          banner.textContent = remoteConfig.notice;
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+      ["lnkVaultChatWebPage", "lnkVaultChatWebModal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && remoteConfig.vaultChatWeb) el.href = remoteConfig.vaultChatWeb;
+      });
+      ["lnkVaultChatApkPage", "lnkVaultChatApkModal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && remoteConfig.vaultChatApk) el.href = remoteConfig.vaultChatApk;
+      });
+      refreshProUI();
+    }
+
+    async function fetchRemoteAdminConfig() {
+      const localRaw = getStoredKey("sf_admin_config");
+      if (localRaw) {
+        try { applyRemoteAdminConfig(JSON.parse(localRaw)); } catch (_e) {}
+      }
+      try {
+        const res = await fetch(STUDIO_CONFIG_URL);
+        if (res.ok) {
+          const data = await res.json();
+          if (data) applyRemoteAdminConfig(data);
+        }
+      } catch (_e) {}
+    }
+
+    function getFreeCredits() {
+      const v = localStorage.getItem("sf_free_credits");
+      return v === null ? (remoteConfig.freeSignup || 5) : Math.max(0, Number(v) || 0);
+    }
+    function setFreeCredits(n) {
+      try { localStorage.setItem("sf_free_credits", String(Math.max(0, n))); } catch (_e) {}
+      refreshProUI();
+    }
+    function markVaultChatVisited() {
+      setStoredKey("sf_app_visited", "1");
+      showToast(`📲 VaultChat Pro खुल रहा है! ऐप यूज करने के बाद +${remoteConfig.appBonus} Videos क्लेम करें।`);
+    }
+    function claimVaultChatBonus() {
+      if (getStoredKey("sf_app_bonus") === "1") {
+        showToast(`✅ +${remoteConfig.appBonus} VaultChat App bonus already claimed!`);
+        return;
+      }
+      if (getStoredKey("sf_app_visited") !== "1") {
+        showToast(`⚠️ ${remoteConfig.appBonus} और फ्री वीडियो के लिए पहले ऊपर दिए लिंक से VaultChat App खोलें/यूज करें!`);
+        return;
+      }
+      setStoredKey("sf_app_bonus", "1");
+      setFreeCredits(getFreeCredits() + (remoteConfig.appBonus || 10));
+      showToast(`🎉 +${remoteConfig.appBonus} Free Videos added for using VaultChat App!`);
+    }
+
+    async function exportVideoFile() {
+      if (state.rendering) return;
+      if (remoteConfig.maintenance) {
+        showToast("🛠️ Maintenance Mode active. Please try again shortly.");
+        return;
+      }
+      if (!state.isPro && getFreeCredits() <= 0) {
+        openProModal();
+        showToast(`⚠️ 0 Free Videos left! Get the ₹${remoteConfig.monthlyPrice}/month plan for unlimited videos.`);
+        return;
+      }
+      if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+        showToast("⚠️ Please open in Chrome/Edge to export video.");
+        return;
+      }
+      state.playing = false;
+      cancelAnimationFrame(state.rafId);
+      stopAudio();
+      document.getElementById("btnPlayPause").textContent = "▶️ Play Preview";
+
+      const stBox = document.getElementById("exportStatusBox");
+      const dlBox = document.getElementById("downloadReadyBox");
+      const stText = document.getElementById("exportStatusText");
+      const pctEl = document.getElementById("exportPct");
+      const barEl = document.getElementById("exportBar");
+      stBox.classList.remove("hidden");
+      dlBox.classList.add("hidden");
+      stText.textContent = "Preparing natural voice & audio...";
+      pctEl.textContent = "0%";
+      barEl.style.width = "0%";
+      ensureAudioCtx();
+      state.rendering = true;
+
+      try {
+        const stream = canvas.captureStream(30);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!state.audioCtx) state.audioCtx = new AudioCtx();
+        if (state.audioCtx.state === "suspended") await state.audioCtx.resume();
+        state.currentTime = 0;
+        state.lastRenderedScene = -1;
+        const dest = state.audioCtx.createMediaStreamDestination();
+        startSynthBeat(dest);
+        await startVoiceoverTrack(dest, false, 0);
+        dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+
+        const mime = pickSupportedMime();
+        let recorder;
+        try {
+          recorder = mime
+            ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 })
+            : new MediaRecorder(stream);
+        } catch (_recErr) {
+          const videoOnly = canvas.captureStream(30);
+          recorder = new MediaRecorder(videoOnly);
+        }
+
+        const chunks = [];
+        recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = () => {
+          clearInterval(renderTimer);
+          stopAudio();
+          state.rendering = false;
+          const outMime = recorder.mimeType || mime || "video/webm";
+          const blob = new Blob(chunks, { type: outMime });
+          const url = URL.createObjectURL(blob);
+          const ext = outMime.includes("mp4") ? "mp4" : "webm";
+          state.lastExportBlob = blob;
+          state.lastExportFile = `ShortsForge_${state.duration}s.${ext}`;
+          const dl = document.getElementById("downloadLink");
+          dl.href = url;
+          dl.download = state.lastExportFile;
+          stBox.classList.add("hidden");
+          dlBox.classList.remove("hidden");
+          if (!state.isPro) {
+            setFreeCredits(getFreeCredits() - 1);
+          }
+          showToast("✅ Video ready with audio & voiceover!");
+        };
+
+        recorder.start(250);
+        const total = state.duration;
+        const startPerf = performance.now();
+        const renderTimer = setInterval(() => {
+          if (!state.rendering) { clearInterval(renderTimer); return; }
+          const elapsed = (performance.now() - startPerf) / 1000;
+          const t = Math.min(total, elapsed);
+          state.currentTime = t;
+          renderFrame(t);
+          const pct = Math.min(100, Math.round((t / total) * 100));
+          pctEl.textContent = pct + "%";
+          barEl.style.width = pct + "%";
+          stText.textContent = `Rendering video ${t.toFixed(1)}s / ${total}s...`;
+          if (t >= total) {
+            clearInterval(renderTimer);
+            try { recorder.stop(); } catch (_e) {}
+          }
+        }, 33);
+      } catch (err) {
+        state.rendering = false;
+        stopAudio();
+        stBox.classList.add("hidden");
+        showToast("⚠️ Video export error: " + (err?.message || "Try Chrome"));
+      }
+    }
+
+    function getStoredKey(k) {
+      try { return localStorage.getItem(k) || ""; } catch (_e) { return ""; }
+    }
+    function setStoredKey(k, v) {
+      try { localStorage.setItem(k, v); } catch (_e) {}
+    }
+
+    // Event Listeners
+    document.getElementById("btnGenerate").addEventListener("click", () => {
+      if (!requireAuthForWork()) return;
+      generateFromDescription();
+    });
+    document.getElementById("btnPlayPause").addEventListener("click", togglePlay);
+    document.getElementById("btnRestart").addEventListener("click", () => {
+      state.currentTime = 0;
+      document.getElementById("seekSlider").value = 0;
+      renderFrame(0);
+    });
+    document.getElementById("btnExportVideo").addEventListener("click", () => {
+      if (!requireAuthForWork()) return;
+      exportVideoFile();
+    });
+    document.getElementById("seekSlider").addEventListener("input", e => {
+      state.currentTime = Number(e.target.value);
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("ratioSelect").addEventListener("change", e => {
+      state.ratio = e.target.value;
+      applyRatioLayout();
+    });
+    document.getElementById("captionStyleSelect").addEventListener("change", e => {
+      state.captionStyle = e.target.value;
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("musicSelect").addEventListener("change", e => {
+      state.music = e.target.value;
+    });
+    document.getElementById("musicVolSlider").addEventListener("input", e => {
+      const pct = Number(e.target.value);
+      state.musicVol = pct / 100;
+      document.getElementById("musicVolLbl").textContent = pct + "%";
+      if (state.musicGain && state.audioCtx) {
+        state.musicGain.gain.setTargetAtTime(state.musicVol, state.audioCtx.currentTime, 0.03);
+      }
+    });
+    document.getElementById("durationSelect").addEventListener("change", e => {
+      const val = Number(e.target.value);
+      if (val > 60 && !state.isPro) {
+        e.target.value = "60";
+        openProModal();
+        showToast("👑 2–5 Min videos require ShortsForge Pro (Code: PRO2026)");
+        return;
+      }
+      generateFromDescription();
+    });
+    document.getElementById("transitionSelect").addEventListener("change", e => {
+      state.transition = e.target.value;
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("qualitySelect").addEventListener("change", e => {
+      if (e.target.value === "1080" && !state.isPro) {
+        e.target.value = "720";
+        openProModal();
+        showToast("👑 1080p Full HD requires Pro (Code: PRO2026)");
+        return;
+      }
+      state.quality = e.target.value;
+      applyRatioLayout();
+    });
+    document.getElementById("chkAutoDuck").addEventListener("change", e => {
+      state.autoDuck = e.target.checked;
+      setMusicDuck(state.playing);
+    });
+    document.getElementById("channelNameInput").addEventListener("input", e => {
+      if (!state.isPro && e.target.value.trim()) {
+        e.target.value = "";
+        openProModal();
+        showToast("👑 Custom Channel Branding requires Pro (Code: PRO2026)");
+        return;
+      }
+      state.channelName = e.target.value.trim();
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("btnPickLogo").addEventListener("click", () => {
+      if (!state.isPro) {
+        openProModal();
+        showToast("👑 Custom Logo requires Pro (Code: PRO2026)");
+        return;
+      }
+      document.getElementById("inpChannelLogo").click();
+    });
+    document.getElementById("inpChannelLogo").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => { state.channelLogoImg = img; renderFrame(state.currentTime); showToast("🖼️ Channel logo added!"); };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    });
+    document.getElementById("inpCustomMp3").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      ensureAudioCtx();
+      try {
+        const arr = await file.arrayBuffer();
+        state.customMusicBuf = await state.audioCtx.decodeAudioData(arr);
+        state.music = "custom";
+        document.getElementById("musicSelect").value = "custom";
+        showToast("🎵 Custom MP3 loaded & ready!");
+      } catch (_err) {
+        showToast("⚠️ Could not decode MP3 audio");
+      }
+    });
+    const VIRAL_TEMPLATES = [
+      { id: "shayari", cat: "shayari", icon: "🌹", name: "Sad / Love Shayari", desc: "Poetic slow delivery + Lo-Fi + Karaoke", badgeCls: "bg-rose-950/60 border-rose-700/50 text-rose-200", prompt: "Motivational & emotional Hindi shayari:\nमंज़िलें उन्हीं को मिलती हैं, जिनके सपनों में जान होती है\nपंखों से कुछ नहीं होता, हौसलों से उड़ान होती है\nवक़्त के साथ बदलना सीखो, या वक़्त बदलना सीखो\nमजबूरियों को मत कोसो, हर हाल में चलना सीखो", speed: "shayari", music: "lofi", caption: "karaoke", transition: "fade", font: "Noto Sans Devanagari" },
+      { id: "attitude", cat: "shayari", icon: "🦁", name: "Attitude Shayari", desc: "Cinematic bass + Bold impact + Flash", badgeCls: "bg-amber-950/60 border-amber-700/50 text-amber-200", prompt: "Attitude Hindi shayari:\nहमारी ख़ामोशी को कमज़ोरी मत समझना\nजहाँ सब हार मान लेते हैं, वहीं से हमारी शुरुआत होती है\nनक़ल करके कोई शेर नहीं बनता\nपहचान अपनी खुद की मेहनत से बनती है", speed: "shayari", music: "cinematic", caption: "viral", transition: "flash", font: "Bebas Neue" },
+      { id: "facts", cat: "facts", icon: "🧠", name: "Mystery & Places", desc: "Cinematic bass + Zoom + Wikipedia visuals", badgeCls: "bg-indigo-950/60 border-indigo-700/50 text-indigo-200", prompt: "5 strange places on earth", speed: "1.0", music: "cinematic", caption: "viral", transition: "zoom", font: "Inter" },
+      { id: "space", cat: "facts", icon: "🌌", name: "Space & Black Hole", desc: "Deep science facts + Neon cyber", badgeCls: "bg-sky-950/60 border-sky-700/50 text-sky-200", prompt: "Mind-blowing space facts: black hole, neutron star and milky way", speed: "1.0", music: "cinematic", caption: "neon", transition: "zoom", font: "Poppins" },
+      { id: "motivation", cat: "lifestyle", icon: "🔥", name: "Morning Discipline", desc: "1.12x fast voice + Hormozi captions", badgeCls: "bg-orange-950/60 border-orange-700/50 text-orange-200", prompt: "Daily discipline mindset: why waking up 1 hour early changes everything", speed: "1.12", music: "upbeat", caption: "karaoke", transition: "slide", font: "Bebas Neue" },
+      { id: "promo", cat: "business", icon: "🛍️", name: "Business / Shop Promo", desc: "Flash cuts + Neon cyber + Upbeat", badgeCls: "bg-emerald-950/60 border-emerald-700/50 text-emerald-200", prompt: "3 reasons our product saves your time and money every day", speed: "1.0", music: "upbeat", caption: "neon", transition: "flash", font: "Poppins" },
+      { id: "finance", cat: "business", icon: "💰", name: "Money & Wealth Rules", desc: "Rich mindset rules + Gold Karaoke", badgeCls: "bg-yellow-950/60 border-yellow-700/50 text-yellow-200", prompt: "3 golden money rules: compounding, emergency fund and skill investment", speed: "1.0", music: "upbeat", caption: "karaoke", transition: "slide", font: "Poppins" },
+      { id: "tech", cat: "facts", icon: "📱", name: "Phone & AI Hacks", desc: "Fast tech tips + Neon captions", badgeCls: "bg-cyan-950/60 border-cyan-700/50 text-cyan-200", prompt: "3 hidden smartphone tricks that save battery and double your speed", speed: "1.12", music: "upbeat", caption: "neon", transition: "flash", font: "Inter" },
+      { id: "gita", cat: "shayari", icon: "🙏", name: "Gita / Life Wisdom", desc: "Calm poetic voice + Lo-Fi + Fade", badgeCls: "bg-purple-950/60 border-purple-700/50 text-purple-200", prompt: "Peaceful life lessons:\nजो हुआ अच्छा हुआ, जो हो रहा है अच्छा हो रहा है\nकर्म करो फल की चिंता मत करो, समय सबका हिसाब रखता है\nमन को शांत रखो, हर मुश्किल का रास्ता खुद निकल आएगा", speed: "shayari", music: "lofi", caption: "clean", transition: "fade", font: "Noto Sans Devanagari" },
+      { id: "fitness", cat: "lifestyle", icon: "💪", name: "Fitness & Glow-Up", desc: "Energetic routine + Upbeat + Karaoke", badgeCls: "bg-lime-950/60 border-lime-700/50 text-lime-200", prompt: "5-second skincare and fitness glow-up routine for busy mornings", speed: "1.12", music: "upbeat", caption: "karaoke", transition: "zoom", font: "Poppins" },
+      { id: "history", cat: "facts", icon: "🏛️", name: "Untold History", desc: "Ancient mysteries + Cinematic bass", badgeCls: "bg-stone-900 border-stone-700 text-stone-200", prompt: "3 ancient wonders: Taj Mahal, Great Pyramid of Giza and Petra", speed: "1.0", music: "cinematic", caption: "viral", transition: "zoom", font: "Inter" },
+      { id: "psych", cat: "lifestyle", icon: "❤️", name: "Psychology Secrets", desc: "Human behavior facts + Lo-Fi + Fade", badgeCls: "bg-pink-950/60 border-pink-700/50 text-pink-200", prompt: "3 psychology facts about confidence, body language and first impressions", speed: "0.95", music: "lofi", caption: "karaoke", transition: "fade", font: "Poppins" }
+    ];
+
+    function applyViralTemplate(tplId) {
+      const t = VIRAL_TEMPLATES.find(x => x.id === tplId);
+      if (!t) return;
+      state.visualMode = "standard";
+      document.getElementById("promptInput").value = t.prompt;
+      document.getElementById("voiceSpeedSelect").value = t.speed;
+      document.getElementById("musicSelect").value = t.music; state.music = t.music;
+      document.getElementById("captionStyleSelect").value = t.caption; state.captionStyle = t.caption;
+      document.getElementById("transitionSelect").value = t.transition; state.transition = t.transition;
+      document.getElementById("fontSelect").value = t.font; state.fontFamily = t.font;
+      generateFromDescription();
+      showToast(`${t.icon} ${t.name} template applied!`);
+    }
+
+    function renderTemplatesUI(filterCat = "all") {
+      const bar = document.getElementById("studioTemplatesBar");
+      if (bar) {
+        bar.innerHTML = VIRAL_TEMPLATES.map(t =>
+          `<button type="button" class="tpl-btn shrink-0 px-2.5 py-1 rounded-lg border text-[11px] font-bold transition ${t.badgeCls}" data-tpl="${t.id}">${t.icon} ${t.name}</button>`
+        ).join("");
+        bar.querySelectorAll(".tpl-btn").forEach(b => b.addEventListener("click", () => applyViralTemplate(b.dataset.tpl)));
+      }
+      const grid = document.getElementById("templatesGalleryGrid");
+      if (grid) {
+        const items = filterCat === "all" ? VIRAL_TEMPLATES : VIRAL_TEMPLATES.filter(t => t.cat === filterCat);
+        grid.innerHTML = items.map(t => `
+          <button type="button" class="tpl-page-btn text-left rounded-xl border p-3.5 transition hover:brightness-110 ${t.badgeCls}" data-tpl="${t.id}">
+            <div class="text-lg mb-1">${t.icon}</div>
+            <div class="font-extrabold text-xs">${t.name}</div>
+            <div class="text-[11px] text-slate-300/80 mt-1">${t.desc}</div>
+          </button>
+        `).join("");
+        grid.querySelectorAll(".tpl-page-btn").forEach(b => b.addEventListener("click", () => {
+          applyViralTemplate(b.dataset.tpl);
+          switchPage("studio");
+        }));
+      }
+    }
+
+    document.querySelectorAll(".tpl-cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tpl-cat-btn").forEach(b => {
+          b.className = "tpl-cat-btn px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900 text-[11px] font-bold text-slate-300";
+        });
+        btn.className = "tpl-cat-btn tab-active px-2.5 py-1 rounded-lg border border-slate-700 text-[11px] font-bold";
+        renderTemplatesUI(btn.dataset.cat);
+      });
+    });
+    document.getElementById("langSelect").addEventListener("change", generateFromDescription);
+
+    let _micRec = null, _micChunks = [];
+    document.getElementById("btnMicVoice").addEventListener("click", async () => {
+      ensureAudioCtx();
+      const btn = document.getElementById("btnMicVoice");
+      if (_micRec && _micRec.state === "recording") {
+        _micRec.stop();
+        btn.textContent = "🎙️ Record Mic";
+        return;
+      }
+      try {
+        const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        _micChunks = [];
+        _micRec = new MediaRecorder(micStream);
+        _micRec.ondataavailable = e => { if (e.data && e.data.size > 0) _micChunks.push(e.data); };
+        _micRec.onstop = async () => {
+          micStream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(_micChunks, { type: _micRec.mimeType || "audio/webm" });
+          const arr = await blob.arrayBuffer();
+          state.micVoiceBuf = await state.audioCtx.decodeAudioData(arr);
+          setVoiceStatus("🎙️ Your Mic Voiceover Recorded & Ready!", false);
+          showToast("✅ Mic voiceover saved to video!");
+        };
+        _micRec.start();
+        btn.textContent = "⏹️ Stop Mic";
+        setVoiceStatus("🔴 Recording your voice... tap Stop Mic when done", true);
+      } catch (_mErr) {
+        showToast("⚠️ Mic permission denied or unavailable here");
+      }
+    });
+    document.getElementById("chkSafeZone").addEventListener("change", e => {
+      state.safeZone = e.target.checked;
+      applyRatioLayout();
+    });
+    document.getElementById("voiceSelect").addEventListener("change", e => {
+      const lbl = e.target.options[e.target.selectedIndex]?.textContent || e.target.value;
+      setVoiceStatus(`🎙️ Selected: ${lbl} — Tap Voice Preview to test`, false);
+    });
+
+    document.getElementById("btnTestVoice").addEventListener("click", async () => {
+      const btn = document.getElementById("btnTestVoice");
+      ensureAudioCtx();
+      if (state.audioCtx.state === "suspended") {
+        try { await state.audioCtx.resume(); } catch (_r) {}
+      }
+      stopAudio();
+      const voiceSel = (document.getElementById("voiceSelect")?.value) || "Aditi";
+      const speed = getEffectiveVoiceSpeed();
+      if (voiceSel === "none") { showToast("🔇 Voiceover is muted"); return; }
+      const firstSc = state.scenes[0] || { title: "Welcome", caption: state.prompt };
+      const sampleText = (firstSc.title + ". " + firstSc.caption).replace(/\s+/g, " ").trim().slice(0, 180);
+      if (voiceSel === "device") {
+        speakDeviceFallback(sampleText, speed, voiceSel);
+        setVoiceStatus("🔊 Playing Device Voice Preview...", false);
+        showToast("🔊 Playing device voice...");
+        return;
+      }
+      btn.textContent = "⏳ Testing...";
+      setVoiceStatus(`🎙️ Testing ${voiceSel}...`, false);
+      try {
+        const buf = await fetchNaturalVoiceBuffer(sampleText, voiceSel);
+        if (state.audioCtx.state === "suspended") await state.audioCtx.resume();
+        const src = state.audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = speed;
+        if (!getStoredKey("sf_elevenlabs") && src.detune) {
+          src.detune.value = VOICE_DETUNE_MAP[voiceSel] || 0;
+        }
+        connectWarmVoiceChain(src, null, true);
+        src.onended = () => { btn.textContent = "🔊 Voice Preview"; };
+        src.start(0);
+        state.activeVoiceNodes.push(src);
+        btn.textContent = "🔊 Playing...";
+        setVoiceStatus(`🔊 Playing ${voiceSel} Voice Preview`, false);
+      } catch (_e) {
+        btn.textContent = "🔊 Voice Preview";
+        speakDeviceFallback(sampleText, speed, voiceSel);
+        setVoiceStatus(`🔊 Playing ${voiceSel} (Device Voice Fallback)`, false);
+        showToast("🔊 Playing device natural voice...");
+      }
+    });
+    document.querySelectorAll(".preset-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("promptInput").value = chip.dataset.prompt;
+        generateFromDescription();
+      });
+    });
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const text = document.getElementById(btn.dataset.target).textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("📋 Copied to clipboard!");
+      });
+    });
+
+    // API Modal
+    document.getElementById("btnApiModal").addEventListener("click", () => {
+      document.getElementById("inpOpenRouter").value = getStoredKey("sf_openrouter");
+      document.getElementById("inpPixabay").value = getStoredKey("sf_pixabay");
+      document.getElementById("inpElevenLabs").value = getStoredKey("sf_elevenlabs");
+      document.getElementById("inpWorkerUrl").value = getStoredKey("sf_worker_url");
+      document.getElementById("inpEmailHookUrl").value = getStoredKey("sf_email_hook");
+      const m = document.getElementById("apiModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    });
+    document.getElementById("btnCloseApi").addEventListener("click", () => {
+      const m = document.getElementById("apiModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    });
+    document.getElementById("btnSaveApi").addEventListener("click", () => {
+      setStoredKey("sf_openrouter", document.getElementById("inpOpenRouter").value.trim());
+      setStoredKey("sf_pixabay", document.getElementById("inpPixabay").value.trim());
+      setStoredKey("sf_elevenlabs", document.getElementById("inpElevenLabs").value.trim());
+      setStoredKey("sf_worker_url", document.getElementById("inpWorkerUrl").value.trim());
+      setStoredKey("sf_email_hook", document.getElementById("inpEmailHookUrl").value.trim());
+      const m = document.getElementById("apiModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      showToast("💾 Keys saved!");
+    });
+
+    function refreshProUI() {
+      const btn = document.getElementById("btnProModal");
+      const st = document.getElementById("proPlanStatus");
+      const rev = document.getElementById("btnRevokePro");
+      const credLbl = document.getElementById("creditsCountLabel");
+      const bonusBtn = document.getElementById("btnClaimAppBonus");
+      const left = getFreeCredits();
+      if (credLbl) credLbl.textContent = state.isPro ? "👑 Unlimited Videos (Monthly Plan)" : `🎟️ Free Videos Left: ${left}`;
+      if (bonusBtn) bonusBtn.style.display = (state.isPro || getStoredKey("sf_app_bonus") === "1") ? "none" : "inline-block";
+      const price = remoteConfig.monthlyPrice || 79;
+      const days = remoteConfig.planDays || 30;
+      const pagePriceEl = document.getElementById("proPricePageDisplay");
+      if (pagePriceEl) pagePriceEl.innerHTML = `₹${price} <span class="text-xs font-normal text-slate-400">/ Month (${days} Days Regular)</span>`;
+      const pageBtnEl = document.getElementById("btnOpenProFromPage");
+      if (pageBtnEl) pageBtnEl.textContent = `👑 Get ₹${price}/mo Plan (Demo: ${remoteConfig.proCodes[0] || "PRO2026"})`;
+      const modalPriceEl = document.getElementById("proPriceModalDisplay");
+      if (modalPriceEl) modalPriceEl.textContent = `✨ Regular Monthly Plan — ₹${price} / Month:`;
+
+      if (state.isPro) {
+        btn.textContent = `👑 PRO (₹${price}/mo)`;
+        btn.className = "px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-xs font-extrabold text-emerald-300 transition";
+        st.textContent = `Current Plan: 👑 ₹${price}/mo Active (Unlimited • 1080p • No Watermark)`;
+        rev.classList.remove("hidden");
+      } else {
+        btn.textContent = `👑 Pro (${left} Free)`;
+        btn.className = "px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-extrabold text-amber-300 transition";
+        st.textContent = `Current Plan: Free (${left} Videos Left • 720p • Corner Tag)`;
+        rev.classList.add("hidden");
+      }
+      renderFrame(state.currentTime);
+    }
+
+    function openProModal() {
+      const m = document.getElementById("proModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    document.getElementById("btnProModal").addEventListener("click", openProModal);
+    document.getElementById("btnClosePro").addEventListener("click", () => {
+      const m = document.getElementById("proModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    });
+    document.getElementById("btnActivatePro").addEventListener("click", () => {
+      const code = document.getElementById("inpProCode").value.trim().toUpperCase();
+      if ((remoteConfig.proCodes || ["PRO2026", "SHORTSPRO"]).includes(code)) {
+        state.isPro = true;
+        setStoredKey("sf_is_pro", "1");
+        refreshProUI();
+        document.getElementById("proModal").classList.add("hidden");
+        document.getElementById("proModal").classList.remove("flex");
+        showToast("👑 ShortsForge Pro Unlocked!");
+      } else {
+        showToast("⚠️ Invalid code. Try PRO2026");
+      }
+    });
+    document.getElementById("btnRevokePro").addEventListener("click", () => {
+      state.isPro = false;
+      setStoredKey("sf_is_pro", "");
+      if (Number(document.getElementById("durationSelect").value) > 60) {
+        document.getElementById("durationSelect").value = "30";
+      }
+      document.getElementById("qualitySelect").value = "720";
+      state.quality = "720";
+      refreshProUI();
+      applyRatioLayout();
+      showToast("Switched back to Free plan");
+    });
+
+    function getSavedProjects() {
+      try { return JSON.parse(localStorage.getItem("sf_projects") || "[]"); } catch (_e) { return []; }
+    }
+    function renderSavedProjects() {
+      const list = getSavedProjects();
+      const box = document.getElementById("savedProjectsList");
+      if (!list.length) {
+        box.innerHTML = `<div class="text-slate-400 py-4 text-center">No saved projects yet. Click 💾 Save in Scene Editor!</div>`;
+        return;
+      }
+      box.innerHTML = list.map((p, idx) => `
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">${p.prompt}</div>
+            <div class="text-[10px] text-slate-400">${p.duration}s • ${p.ratio} • ${p.scenes.length} scenes</div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" class="proj-load px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]" data-idx="${idx}">Load</button>
+            <button type="button" class="proj-del px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-700 text-slate-300 font-bold text-[11px]" data-idx="${idx}">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+      box.querySelectorAll(".proj-load").forEach(b => b.addEventListener("click", () => {
+        const p = getSavedProjects()[Number(b.dataset.idx)];
+        if (!p) return;
+        document.getElementById("promptInput").value = p.prompt;
+        state.prompt = p.prompt;
+        state.duration = p.duration;
+        state.ratio = p.ratio;
+        state.captionStyle = p.captionStyle || "karaoke";
+        state.scenes = p.scenes.map(sc => ({ ...sc, mediaImg: null, mediaVid: null }));
+        document.getElementById("ratioSelect").value = state.ratio;
+        document.getElementById("captionStyleSelect").value = state.captionStyle;
+        applyRatioLayout();
+        renderScenesEditor();
+        fetchRealTopicVisuals(state.scenes, state.prompt, getStoredKey("sf_pixabay"));
+        document.getElementById("projectsModal").classList.add("hidden");
+        document.getElementById("projectsModal").classList.remove("flex");
+        showToast("📂 Project loaded!");
+      }));
+      box.querySelectorAll(".proj-del").forEach(b => b.addEventListener("click", () => {
+        const arr = getSavedProjects();
+        arr.splice(Number(b.dataset.idx), 1);
+        try { localStorage.setItem("sf_projects", JSON.stringify(arr)); } catch (_e) {}
+        renderSavedProjects();
+      }));
+    }
+
+    document.getElementById("btnSaveProject").addEventListener("click", () => {
+      if (!requireAuthForWork()) return;
+      const arr = getSavedProjects();
+      arr.unshift({
+        prompt: state.prompt,
+        duration: state.duration,
+        ratio: state.ratio,
+        captionStyle: state.captionStyle,
+        scenes: state.scenes.map(({ id, title, caption, badge, query, duration, palette, isShayari }) => ({ id, title, caption, badge, query, duration, palette, isShayari })),
+        savedAt: Date.now()
+      });
+      try { localStorage.setItem("sf_projects", JSON.stringify(arr.slice(0, 12))); } catch (_e) {}
+      showToast("💾 Project saved locally!");
+    });
+
+    document.getElementById("btnCloseProjects").addEventListener("click", () => {
+      const m = document.getElementById("projectsModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    });
+
+    const VALID_PAGES = ["studio", "chat", "podcast", "pro", "projects"];
+    let currentActivePage = "studio";
+    let pageHistory = ["studio"];
+
+    function closeAnyOpenModal() {
+      let closed = false;
+      ["proModal", "authModal", "projectsModal", "apiModal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains("hidden")) {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+          closed = true;
+        }
+      });
+      return closed;
+    }
+
+    function updateBackButtonUI() {
+      const backBtn = document.getElementById("btnNavBack");
+      if (!backBtn) return;
+      if (pageHistory.length > 1 || currentActivePage !== "studio") {
+        backBtn.classList.remove("hidden");
+      } else {
+        backBtn.classList.add("hidden");
+      }
+    }
+
+    function switchPage(pageId, opts = {}) {
+      const safePage = VALID_PAGES.includes(pageId) ? pageId : "studio";
+      const prevPage = currentActivePage;
+      document.querySelectorAll(".app-page").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById("page-" + safePage) || document.getElementById("page-studio");
+      target.classList.remove("hidden");
+      const previewCol = document.getElementById("livePreviewCol");
+      if (safePage === "pro" || safePage === "projects") {
+        previewCol.classList.add("hidden");
+      } else {
+        previewCol.classList.remove("hidden");
+      }
+      document.querySelectorAll(".nav-page-btn").forEach(btn => {
+        const active = btn.dataset.page === safePage;
+        btn.className = active
+          ? "nav-page-btn tab-active px-3 py-1.5 rounded-xl border border-slate-700/70 text-xs font-bold whitespace-nowrap transition"
+          : "nav-page-btn px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 text-xs font-bold whitespace-nowrap transition";
+      });
+      if (safePage === "projects") renderSavedProjectsPage();
+      currentActivePage = safePage;
+
+      if (!opts.fromHistory && !opts.replace) {
+        if (safePage !== prevPage) {
+          pageHistory.push(safePage);
+          try {
+            window.history.pushState({ page: safePage }, "", "#/" + safePage);
+          } catch (_e) {
+            try { window.location.hash = "#/" + safePage; } catch (_e2) {}
+          }
+        }
+      } else if (opts.replace) {
+        pageHistory = [safePage];
+        try {
+          window.history.replaceState({ page: safePage }, "", "#/" + safePage);
+        } catch (_e) {
+          try { window.location.hash = "#/" + safePage; } catch (_e2) {}
+        }
+      }
+      updateBackButtonUI();
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_e) {}
+    }
+
+    function goBackPage() {
+      if (closeAnyOpenModal()) return;
+      if (pageHistory.length > 1) {
+        pageHistory.pop();
+        const prev = pageHistory[pageHistory.length - 1] || "studio";
+        switchPage(prev, { fromHistory: true });
+        try {
+          window.history.replaceState({ page: prev }, "", "#/" + prev);
+        } catch (_e) {}
+      } else if (currentActivePage !== "studio") {
+        switchPage("studio", { replace: true });
+      }
+    }
+
+    window.addEventListener("popstate", (e) => {
+      if (closeAnyOpenModal()) return;
+      const hashPage = (window.location.hash || "").replace(/^#\/?/, "").split("/")[0];
+      const nextPage = (e.state && e.state.page) ? e.state.page : (VALID_PAGES.includes(hashPage) ? hashPage : null);
+      if (nextPage) {
+        if (pageHistory.length > 1 && pageHistory[pageHistory.length - 2] === nextPage) {
+          pageHistory.pop();
+        } else if (pageHistory[pageHistory.length - 1] !== nextPage) {
+          pageHistory.push(nextPage);
+        }
+        switchPage(nextPage, { fromHistory: true });
+      } else {
+        goBackPage();
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashPage = (window.location.hash || "").replace(/^#\/?/, "").split("/")[0];
+      if (VALID_PAGES.includes(hashPage) && hashPage !== currentActivePage) {
+        if (pageHistory.length > 1 && pageHistory[pageHistory.length - 2] === hashPage) {
+          pageHistory.pop();
+        }
+        switchPage(hashPage, { fromHistory: true });
+      }
+    });
+
+    document.getElementById("btnNavBack").addEventListener("click", () => {
+      if (window.history.length > 1 && pageHistory.length > 1) {
+        try { window.history.back(); } catch (_e) { goBackPage(); }
+      } else {
+        goBackPage();
+      }
+    });
+    document.querySelectorAll(".nav-page-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchPage(btn.dataset.page));
+    });
+
+    document.getElementById("btnOpenProFromPage").addEventListener("click", openProModal);
+    document.getElementById("btnClaimAppBonus").addEventListener("click", claimVaultChatBonus);
+    document.getElementById("btnClaimAppBonusPage").addEventListener("click", claimVaultChatBonus);
+    ["lnkVaultChatWebPage", "lnkVaultChatApkPage", "lnkVaultChatWebModal", "lnkVaultChatApkModal"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", markVaultChatVisited);
+    });
+    document.getElementById("btnNewProjectBack").addEventListener("click", () => switchPage("studio"));
+
+    document.getElementById("chkSplitScreen").addEventListener("change", e => {
+      state.splitScreen = e.target.checked;
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("chkWaveform").addEventListener("change", e => {
+      state.waveform = e.target.checked;
+      renderFrame(state.currentTime);
+    });
+
+    // Chat Story Mode (8 Viral Presets + Dual Voice + 3 Themes + BG)
+    const CHAT_STORIES = {
+      heartbreak: "L: सुनो, एक बात बोलनी थी तुमसे...\nR: हाँ बोलो, सब ठीक तो है ना?\nL: मुझे लगता है अब हमें बात बंद कर देनी चाहिए।\nR: पर क्यों? कल तक तो सब ठीक था!\nL: क्योंकि तुम मेरे बेस्ट फ्रेंड से भी ज़्यादा खास बन गए हो।",
+      horror: "L: तुम अभी भी जाग रहे हो? बाहर कोई दरवाज़ा खटखटा रहा है।\nR: मज़ाक मत करो, मैं तो अभी दूसरे शहर में हूँ!\nL: तो फिर मेरे बेडरूम के बाहर तुम्हारी आवाज़ में कौन बुला रहा है?!",
+      funny: "L: भाई कल पेपर है, कितनी तैयारी हुई?\nR: बस पेन में नई रिफिल डाली है, बाकी भगवान भरोसे!\nL: अरे वाह, टॉप करेगा तू तो!",
+      crush: "L: अगर मैं तुमसे एक सच कहूँ तो दोस्ती तो नहीं टूटेगी?\nR: बिल्कुल नहीं, बोलो क्या बात है?\nL: पिछले 2 साल से मैं सिर्फ़ तुम्हारे ऑनलाइन आने का इंतज़ार करती हूँ।\nR: पगली, इतनी देर क्यों लगाई बोलने में!",
+      boss: "L: सर, आज मुझे आधे दिन की छुट्टी चाहिए थी।\nR: क्या हुआ? काम बहुत ज़्यादा है आज।\nL: सर, मेरी लॉटरी लग गई है, बस अपना इस्तीफ़ा देने आ रहा हूँ!",
+      mom: "L: मम्मी, आज खाने में क्या बनाया है?\nR: भिंडी और रोटी बनाई है, चुपचाप खा लेना।\nL: पर मम्मी, आज तो मेरा जन्मदिन है!\nR: अच्छा तो जा, प्लेट में दो भिंडी ज़्यादा रख दी हैं।",
+      suspense: "L: तुमने कहा था तुम घर पर सो रहे हो?\nR: हाँ, मैं तो कंबल ओढ़कर सो रहा हूँ।\nL: तो फिर मॉल के बाहर मेरी कार के पीछे तुम्हारी बाइक क्या कर रही है?!",
+      loan: "L: भाई 2000 रुपये भेज दे, कल पक्का लौटा दूँगा।\nR: अरे भाई, अभी अभी नेटवर्क चला गया, आवाज़ नहीं आ रही!\nL: ये टेक्स्ट मैसेज है भाई, इसमें आवाज़ नहीं जाती!"
+    };
+    document.querySelectorAll(".chat-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.chat;
+        if (CHAT_STORIES[t]) document.getElementById("chatScriptInput").value = CHAT_STORIES[t];
+      });
+    });
+    document.getElementById("chatThemeSelect").addEventListener("change", e => {
+      state.chatTheme = e.target.value;
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("chkChatPop").addEventListener("change", e => {
+      state.chatPop = e.target.checked;
+    });
+    document.getElementById("inpChatBg").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.type && file.type.startsWith("video/")) {
+        const v = document.createElement("video");
+        v.muted = true; v.loop = true; v.playsInline = true;
+        v.src = URL.createObjectURL(file);
+        v.addEventListener("loadeddata", () => { state.chatBgImg = null; state.chatBgVid = v; renderFrame(state.currentTime); showToast("🎬 Chat BG video added!"); });
+      } else {
+        const r = new FileReader();
+        r.onload = ev => {
+          const im = new Image();
+          im.onload = () => { state.chatBgVid = null; state.chatBgImg = im; renderFrame(state.currentTime); showToast("🖼️ Chat BG photo added!"); };
+          im.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("btnBuildChat").addEventListener("click", () => {
+      state.visualMode = "chat";
+      state.chatLeft = document.getElementById("chatLeftName").value.trim() || "Priya";
+      state.chatRight = document.getElementById("chatRightName").value.trim() || "Aarav";
+      state.chatTheme = document.getElementById("chatThemeSelect").value || "whatsapp";
+      const leftVoice = document.getElementById("chatLeftVoice").value || "Aditi";
+      const rightVoice = document.getElementById("chatRightVoice").value || "Kabir";
+      const lines = document.getElementById("chatScriptInput").value.split(/\n/).map(l => l.trim()).filter(Boolean);
+      state.scenes = lines.map((line, i) => {
+        const isR = /^R:/i.test(line);
+        const txt = line.replace(/^[LR]:\s*/i, "").trim();
+        return {
+          id: "chat_" + (i + 1),
+          title: isR ? state.chatRight : state.chatLeft,
+          caption: txt,
+          chatSide: isR ? "R" : "L",
+          chatVoice: isR ? rightVoice : leftVoice,
+          badge: "CHAT",
+          query: "dark chat",
+          duration: 4.5,
+          palette: PALETTES[0],
+          mediaImg: null,
+          mediaVid: null
+        };
+      });
+      state.duration = Number((state.scenes.length * 4.5).toFixed(1));
+      state.currentTime = 0;
+      document.getElementById("seekSlider").max = state.duration;
+      document.getElementById("seekSlider").value = 0;
+      renderScenesEditor();
+      renderFrame(0);
+      showToast("💬 Chat Story Reel ready! Press Play Preview");
+    });
+
+    // Podcast Waveform Mode (6 Presets + 4 Wave Styles + Avatar + 2-Speaker Dual Voice)
+    const PODCAST_PRESETS = {
+      money:   { topic: "अमीर और गरीब की सोच में फ़र्क", lines: "H: सर, अमीर और गरीब की सोच में सबसे बड़ा फ़र्क क्या होता है?\nG: अमीर इंसान समय बचाने के लिए पैसा खर्च करता है, और गरीब इंसान पैसा बचाने के लिए अपना कीमती समय खर्च कर देता है।\nG: जो लोग रोज़ 1% बेहतर बनने पर ध्यान देते हैं, वे एक साल में दुनिया से 37 गुना आगे निकल जाते हैं।" },
+      psych:   { topic: "3 Dark Psychology Secrets", lines: "H: किसी भी इंसान का असली स्वभाव कैसे पहचानें?\nG: ध्यान से देखो कि वह वेटर या छोटे कर्मचारियों से कैसे बात करता है, यही उसकी असली सोच दिखाता है।\nG: जो इंसान हर बात पर ज़रूरत से ज़्यादा सफाई देता है, अक्सर वही कुछ न कुछ छिपा रहा होता है।" },
+      startup: { topic: "90% Startups Fail Kyu Hote Hain", lines: "H: ज़्यादातर नए बिज़नेस पहले साल में क्यों बंद हो जाते हैं?\nG: क्योंकि लोग प्रोडक्ट बनाने में महीनों लगा देते हैं, लेकिन ग्राहकों से बात करके उनकी असली समस्या नहीं पूछते।\nG: पहले छोटे स्तर पर बेचकर देखो, फिर बड़ा पैसा लगाओ।" },
+      life:    { topic: "ज़िंदगी की सबसे बड़ी सच्चाई", lines: "H: जीवन में सबसे बड़ी गलती लोग क्या करते हैं?\nG: लोग यह सोचकर समय बर्बाद करते हैं कि चार लोग क्या कहेंगे, जबकि किसी के पास सोचने का वक़्त ही नहीं है।\nG: अपने सपनों पर चुपचाप मेहनत करो, सफलता खुद शोर मचा देगी।" },
+      fitness: { topic: "Morning Energy & Fitness Truth", lines: "H: सुबह उठते ही थकान महसूस क्यों होती है?\nG: क्योंकि ज़्यादातर लोग सोने से ठीक पहले मोबाइल देखते हैं और सुबह उठते ही पानी की जगह चाय पीते हैं।\nG: रोज़ सिर्फ़ 15 मिनट की वॉक और सही नींद आपकी पूरी एनर्जी बदल सकती है।" },
+      peace:   { topic: "मन को शांत रखने का राज़", lines: "H: आजकल हर कोई तनाव और चिंता में क्यों है?\nG: क्योंकि हम उन चीज़ों को कंट्रोल करने की कोशिश करते हैं जो हमारे हाथ में ही नहीं हैं।\nG: जो बीत गया उसे छोड़ो और जो आज तुम्हारे हाथ में है, उस पर पूरा ध्यान दो।" }
+    };
+    document.querySelectorAll(".pod-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PODCAST_PRESETS[btn.dataset.pod];
+        if (!p) return;
+        document.getElementById("podTopicInput").value = p.topic;
+        document.getElementById("podQuoteInput").value = p.lines;
+      });
+    });
+    document.getElementById("podWaveStyleSelect").addEventListener("change", e => {
+      state.podWaveStyle = e.target.value;
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("chkPodVerified").addEventListener("change", e => {
+      state.podVerified = e.target.checked;
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("inpPodGuestAvatar").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const im = new Image();
+        im.onload = () => { state.podGuestAvatarImg = im; renderFrame(state.currentTime); showToast("🖼️ Guest avatar added!"); };
+        im.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    });
+    document.getElementById("inpPodAvatar").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const im = new Image();
+        im.onload = () => { state.podAvatarImg = im; renderFrame(state.currentTime); showToast("🖼️ Speaker avatar added!"); };
+        im.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    });
+
+    document.getElementById("btnBuildPodcast").addEventListener("click", () => {
+      state.visualMode = "podcast";
+      state.waveform = true;
+      state.podWaveStyle = document.getElementById("podWaveStyleSelect").value || "bars";
+      state.podVerified = document.getElementById("chkPodVerified").checked;
+      state.podEp = document.getElementById("podEpInput").value.trim();
+      state.podOutro = document.getElementById("podOutroInput").value.trim();
+      document.getElementById("chkWaveform").checked = true;
+      const hostName = document.getElementById("podSpeakerInput").value.trim() || "Host";
+      const guestName = document.getElementById("podGuestInput").value.trim() || "Guest";
+      const hostVoice = document.getElementById("podHostVoice").value || "Brian";
+      const guestVoice = document.getElementById("podGuestVoice").value || "Aditi";
+      const topic = document.getElementById("podTopicInput").value.trim() || "Insight";
+      const lines = document.getElementById("podQuoteInput").value.split(/\n/).map(l => l.trim()).filter(Boolean);
+      state.scenes = lines.map((line, i) => {
+        const isGuest = /^G:/i.test(line);
+        const cleanTxt = line.replace(/^[HG]:\s*/i, "").trim();
+        const spk = isGuest ? guestName : hostName;
+        return {
+          id: "pod_" + (i + 1),
+          title: i === 0 ? topic.toUpperCase() : spk.toUpperCase(),
+          caption: cleanTxt,
+          podSpeaker: spk,
+          chatVoice: isGuest ? guestVoice : hostVoice,
+          badge: isGuest ? "GUEST" : "HOST",
+          query: "podcast microphone dark studio",
+          duration: 6,
+          palette: PALETTES[4],
+          mediaImg: null,
+          mediaVid: null
+        };
+      });
+      state.duration = lines.length * 6;
+      state.currentTime = 0;
+      document.getElementById("seekSlider").max = state.duration;
+      document.getElementById("seekSlider").value = 0;
+      renderScenesEditor();
+      fetchRealTopicVisuals(state.scenes, topic, getStoredKey("sf_pixabay"));
+      renderFrame(0);
+      showToast("🎙️ Podcast Waveform Reel ready!");
+    });
+
+    // Ensure standard Studio mode resets visualMode
+    document.getElementById("btnGenerate").addEventListener("click", () => { state.visualMode = "standard"; });
+
+    const SURPRISE_TOPICS = [
+      "3 psychological tricks that make people respect you instantly",
+      "Motivational & emotional Hindi shayari:\nख़ामोश लबों पर भी एक कहानी होती है\nहर मुस्कान के पीछे कोई रवानी होती है\nवक़्त के साथ बदलना सीखो या वक़्त बदलना सीखो\nहर हाल में आगे बढ़ना सीखो",
+      "5 strange places on earth",
+      "3 morning habits of billionaires that take only 10 minutes",
+      "Mind-blowing space facts: what happens inside a black hole",
+      "3 hidden Android settings that double your phone battery life"
+    ];
+    let _surpriseIdx = 0;
+    document.getElementById("btnSurpriseMe").addEventListener("click", () => {
+      state.visualMode = "standard";
+      const topic = SURPRISE_TOPICS[_surpriseIdx % SURPRISE_TOPICS.length];
+      _surpriseIdx++;
+      document.getElementById("promptInput").value = topic;
+      generateFromDescription();
+      showToast("🎲 Trending topic loaded!");
+    });
+    document.getElementById("fontSelect").addEventListener("change", e => {
+      state.fontFamily = e.target.value;
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("chkDualSub").addEventListener("change", e => {
+      state.dualSub = e.target.checked;
+      renderFrame(state.currentTime);
+    });
+    document.getElementById("btnShareVideo").addEventListener("click", async () => {
+      if (!state.lastExportBlob) {
+        showToast("⚠️ Export video first!");
+        return;
+      }
+      try {
+        const file = new File([state.lastExportBlob], state.lastExportFile, { type: state.lastExportBlob.type || "video/webm" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: state.prompt, text: "Created with ShortsForge Studio" });
+          return;
+        }
+      } catch (_e) {}
+      showToast("📤 Direct share not supported in this browser — use Save Video!");
+    });
+
+    // 1-Click Viral Thumbnail PNG Download
+    document.getElementById("btnDownloadThumb").addEventListener("click", () => {
+      if (!requireAuthForWork()) return;
+      renderFrame(0.5);
+      const url = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ShortsForge_Thumbnail.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("🖼️ Viral Thumbnail PNG downloaded!");
+    });
+
+    function renderSavedProjectsPage() {
+      const list = getSavedProjects();
+      const grid = document.getElementById("savedProjectsPageGrid");
+      if (!grid) return;
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-slate-400 py-8 text-center">No saved projects yet. Go to Video Studio and click 💾 Save!</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((p, idx) => `
+        <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 flex flex-col justify-between gap-2">
+          <div>
+            <div class="font-bold text-white truncate">${p.prompt}</div>
+            <div class="text-[11px] text-slate-400 mt-1">${p.duration}s • ${p.ratio} • ${p.scenes.length} scenes</div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" class="proj-page-load flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold" data-idx="${idx}">Open in Studio</button>
+            <button type="button" class="proj-page-del px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-700 text-slate-300 font-bold" data-idx="${idx}">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+      grid.querySelectorAll(".proj-page-load").forEach(b => b.addEventListener("click", () => {
+        const p = getSavedProjects()[Number(b.dataset.idx)];
+        if (!p) return;
+        state.visualMode = "standard";
+        document.getElementById("promptInput").value = p.prompt;
+        state.prompt = p.prompt;
+        state.duration = p.duration;
+        state.ratio = p.ratio;
+        state.captionStyle = p.captionStyle || "karaoke";
+        state.scenes = p.scenes.map(sc => ({ ...sc, mediaImg: null, mediaVid: null }));
+        document.getElementById("ratioSelect").value = state.ratio;
+        document.getElementById("captionStyleSelect").value = state.captionStyle;
+        applyRatioLayout();
+        renderScenesEditor();
+        fetchRealTopicVisuals(state.scenes, state.prompt, getStoredKey("sf_pixabay"));
+        switchPage("studio");
+        showToast("📂 Project opened!");
+      }));
+      grid.querySelectorAll(".proj-page-del").forEach(b => b.addEventListener("click", () => {
+        const arr = getSavedProjects();
+        arr.splice(Number(b.dataset.idx), 1);
+        try { localStorage.setItem("sf_projects", JSON.stringify(arr)); } catch (_e) {}
+        renderSavedProjectsPage();
+      }));
+    }
+
+    // Gmail Sign Up, Login & Verification System
+    let authMode = "signup";
+    function getUsersDB() {
+      try { return JSON.parse(localStorage.getItem("sf_users_db") || "{}"); } catch (_e) { return {}; }
+    }
+    function saveUsersDB(db) {
+      try { localStorage.setItem("sf_users_db", JSON.stringify(db)); } catch (_e) {}
+    }
+    function getCurrentUser() {
+      try { return JSON.parse(localStorage.getItem("sf_current_user") || "null"); } catch (_e) { return null; }
+    }
+    function requireAuthForWork() {
+      const u = getCurrentUser();
+      if (u && u.verified) return true;
+      setAuthTab("signup");
+      refreshAuthUI();
+      const m = document.getElementById("authModal");
+      if (m) {
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+      showToast("🔐 काम शुरू करने से पहले Gmail से Sign Up / Verify करें!");
+      return false;
+    }
+    function setCurrentUser(u) {
+      try {
+        if (u) localStorage.setItem("sf_current_user", JSON.stringify(u));
+        else localStorage.removeItem("sf_current_user");
+      } catch (_e) {}
+    }
+
+    function refreshAuthUI() {
+      const user = getCurrentUser();
+      const btn = document.getElementById("btnAuthModal");
+      const formBox = document.getElementById("authFormBox");
+      const verBox = document.getElementById("authVerifyBox");
+      const logBox = document.getElementById("authLoggedInBox");
+      const tabs = document.getElementById("authTabs");
+      if (user && user.verified) {
+        btn.textContent = "✅ " + (user.name || user.email.split("@")[0]);
+        btn.className = "px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-xs font-extrabold text-emerald-300 transition";
+        formBox.classList.add("hidden");
+        verBox.classList.add("hidden");
+        tabs.classList.add("hidden");
+        logBox.classList.remove("hidden");
+        logBox.classList.add("flex");
+        document.getElementById("authUserInfo").textContent = `${user.name} (${user.email})`;
+      } else {
+        btn.textContent = "🔐 Login / Sign Up";
+        btn.className = "px-2.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs font-extrabold text-sky-300 transition";
+        logBox.classList.add("hidden");
+        tabs.classList.remove("hidden");
+        formBox.classList.remove("hidden");
+        verBox.classList.add("hidden");
+      }
+    }
+
+    async function sendVerificationEmail(email, name, code) {
+      const hookUrl = getStoredKey("sf_email_hook");
+      const baseUrl = window.location.href.split("#")[0].split("?")[0];
+      const verifyLink = `${baseUrl}?verify_email=${encodeURIComponent(email)}&code=${encodeURIComponent(code)}`;
+      if (hookUrl) {
+        try {
+          const res = await fetch(hookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ email, name, code, verifyLink })
+          });
+          if (res.ok) {
+            return { sentLive: true, verifyLink };
+          }
+        } catch (_e) {}
+      }
+      return { sentLive: false, verifyLink };
+    }
+
+    function setAuthTab(mode) {
+      authMode = mode;
+      const isSignup = mode === "signup";
+      document.getElementById("tabAuthSignup").className = isSignup
+        ? "tab-active py-1.5 rounded-xl border border-slate-700 text-xs font-bold"
+        : "py-1.5 rounded-xl border border-slate-800 bg-slate-900 text-xs font-bold text-slate-300";
+      document.getElementById("tabAuthLogin").className = !isSignup
+        ? "tab-active py-1.5 rounded-xl border border-slate-700 text-xs font-bold"
+        : "py-1.5 rounded-xl border border-slate-800 bg-slate-900 text-xs font-bold text-slate-300";
+      document.getElementById("authNameWrap").style.display = isSignup ? "block" : "none";
+      document.getElementById("btnAuthSubmit").textContent = isSignup
+        ? "✉️ Send Gmail Verification & Sign Up"
+        : "🔓 Login with Gmail";
+      document.getElementById("authFormBox").classList.remove("hidden");
+      document.getElementById("authVerifyBox").classList.add("hidden");
+    }
+
+    document.getElementById("btnAuthModal").addEventListener("click", () => {
+      refreshAuthUI();
+      const m = document.getElementById("authModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    });
+    document.getElementById("btnCloseAuth").addEventListener("click", () => {
+      const m = document.getElementById("authModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    });
+    document.getElementById("tabAuthSignup").addEventListener("click", () => setAuthTab("signup"));
+    document.getElementById("tabAuthLogin").addEventListener("click", () => setAuthTab("login"));
+
+    let pendingAuthEmail = "";
+    async function triggerVerificationStep(email, name, code) {
+      pendingAuthEmail = email;
+      const res = await sendVerificationEmail(email, name, code);
+      document.getElementById("authFormBox").classList.add("hidden");
+      const vBox = document.getElementById("authVerifyBox");
+      vBox.classList.remove("hidden");
+      vBox.classList.add("flex");
+      const notice = document.getElementById("authVerifyNotice");
+      if (res.sentLive) {
+        notice.innerHTML = `✉️ A verification message has been sent to <strong>${email}</strong>. Open your Gmail and click the verification link or enter the 6-digit code below.`;
+      } else {
+        notice.innerHTML = `✉️ Verification code for <strong>${email}</strong>: <strong class="text-amber-300 text-sm">${code}</strong> (Connect your Admin Mailer to auto-send to Gmail)`;
+      }
+    }
+
+    document.getElementById("btnAuthSubmit").addEventListener("click", async () => {
+      const name = document.getElementById("inpAuthName").value.trim();
+      const email = document.getElementById("inpAuthEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("inpAuthPass").value;
+      if (!/^[a-z0-9._%+-]+@gmail\.com$/i.test(email)) {
+        showToast("⚠️ Please enter a valid @gmail.com address");
+        return;
+      }
+      if (pass.length < 6) {
+        showToast("⚠️ Password must be at least 6 characters");
+        return;
+      }
+      const db = getUsersDB();
+      if (authMode === "signup") {
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        db[email] = { name: name || email.split("@")[0], email, pass, code, verified: false };
+        saveUsersDB(db);
+        await triggerVerificationStep(email, db[email].name, code);
+      } else {
+        const u = db[email];
+        if (!u || u.pass !== pass) {
+          showToast("⚠️ Invalid Gmail or password");
+          return;
+        }
+        if (!u.verified) {
+          await triggerVerificationStep(email, u.name, u.code);
+          return;
+        }
+        setCurrentUser(u);
+        refreshAuthUI();
+        document.getElementById("authModal").classList.add("hidden");
+        document.getElementById("authModal").classList.remove("flex");
+        showToast("✅ Logged in as " + u.email);
+      }
+    });
+
+    document.getElementById("btnVerifyConfirm").addEventListener("click", () => {
+      const code = document.getElementById("inpVerifyCode").value.trim();
+      const db = getUsersDB();
+      const u = db[pendingAuthEmail];
+      if (u && u.code === code) {
+        if (!u.bonusGranted) {
+          u.bonusGranted = true;
+          setFreeCredits(5);
+        }
+        u.verified = true;
+        saveUsersDB(db);
+        setCurrentUser(u);
+        refreshAuthUI();
+        document.getElementById("authModal").classList.add("hidden");
+        document.getElementById("authModal").classList.remove("flex");
+        showToast("✅ Gmail verified & logged in!");
+      } else {
+        showToast("⚠️ Incorrect verification code");
+      }
+    });
+
+    document.getElementById("btnResendVerify").addEventListener("click", async () => {
+      const db = getUsersDB();
+      const u = db[pendingAuthEmail];
+      if (!u) return;
+      u.code = String(Math.floor(100000 + Math.random() * 900000));
+      saveUsersDB(db);
+      await triggerVerificationStep(u.email, u.name, u.code);
+      showToast("🔄 New verification code generated!");
+    });
+
+    document.getElementById("btnAuthLogout").addEventListener("click", () => {
+      setCurrentUser(null);
+      refreshAuthUI();
+      setAuthTab("login");
+      showToast("Logged out");
+    });
+
+    function checkUrlEmailVerification() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ve = (params.get("verify_email") || "").trim().toLowerCase();
+        const vc = (params.get("code") || "").trim();
+        if (ve && vc) {
+          const db = getUsersDB();
+          if (db[ve] && db[ve].code === vc) {
+            db[ve].verified = true;
+            saveUsersDB(db);
+            setCurrentUser(db[ve]);
+            showToast("✅ Gmail verified via email link!");
+          }
+        }
+      } catch (_e) {}
+    }
+
+    // Init
+    window.addEventListener("load", () => {
+      checkUrlEmailVerification();
+      fetchRemoteAdminConfig();
+      refreshAuthUI();
+      state.isPro = getStoredKey("sf_is_pro") === "1";
+      populateVoiceSelector();
+      populateCaptionStyles();
+      populateBeatSelector();
+      renderTemplatesUI("all");
+      refreshProUI();
+      document.getElementById("promptInput").value = state.prompt;
+      applyRatioLayout();
+      generateFromDescription();
+      const initHash = (window.location.hash || "").replace(/^#\/?/, "").split("/")[0];
+      switchPage(VALID_PAGES.includes(initHash) ? initHash : "studio", { replace: true });
+      let promptedOnStart = false;
+      ["promptInput", "chatScriptInput", "podcastScriptInput"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("focus", () => {
+            const u = getCurrentUser();
+            if ((!u || !u.verified) && !promptedOnStart) {
+              promptedOnStart = true;
+              requireAuthForWork();
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
